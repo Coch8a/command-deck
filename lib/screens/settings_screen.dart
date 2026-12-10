@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 
 import '../models/army_options.dart';
 import '../providers/game_provider.dart';
+import '../theme/crt_preferences.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -56,6 +57,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
+    final crt = context.watch<CrtPreferences>();
     url ??= TextEditingController(text: state.remoteDataUrl);
     final selectedArmy = army ?? state.defaultArmy;
     final possibleDetachments = ArmyOptions.detachmentsFor(selectedArmy);
@@ -70,8 +72,44 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const Text('Display Appearance',
+              style: TextStyle(fontWeight: FontWeight.bold)),
           SwitchListTile(
-            title: const Text('Dark theme'),
+            title: const Text('P31 phosphor CRT theme'),
+            subtitle: const Text('Yellow-green terminal display'),
+            value: crt.enabled,
+            onChanged: (value) => crt.setEnabled(value),
+          ),
+          SwitchListTile(
+            title: const Text('Horizontal scanlines'),
+            value: crt.scanlines,
+            onChanged: crt.enabled ? (value) => crt.setScanlines(value) : null,
+          ),
+          SwitchListTile(
+            title: const Text('Moving refresh band'),
+            value: crt.movingBand,
+            onChanged: crt.enabled ? (value) => crt.setMovingBand(value) : null,
+          ),
+          SwitchListTile(
+            title: const Text('Phosphor text glow'),
+            value: crt.textGlow,
+            onChanged: crt.enabled ? (value) => crt.setTextGlow(value) : null,
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child:
+                Text('CRT effect strength: ${(crt.strength * 100).round()}%'),
+          ),
+          Slider(
+            value: crt.strength,
+            min: 0,
+            max: 1,
+            divisions: 20,
+            onChanged: crt.enabled ? (value) => crt.setStrength(value) : null,
+          ),
+          const SizedBox(height: 12),
+          SwitchListTile(
+            title: const Text('Dark theme (when CRT disabled)'),
             value: dark ?? state.darkTheme,
             onChanged: (value) => setState(() => dark = value),
           ),
