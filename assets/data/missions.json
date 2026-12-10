@@ -1,0 +1,252 @@
+[
+  {
+    "name": "Battlefield Dominance",
+    "deployment": "Dawn of War",
+    "disposition": "Take and Hold",
+    "opponentDisposition": "Take and Hold",
+    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Immovable Object",
+    "deployment": "Dawn of War",
+    "disposition": "Take and Hold",
+    "opponentDisposition": "Purge the Foe",
+    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Determined Acquisition",
+    "deployment": "Dawn of War",
+    "disposition": "Take and Hold",
+    "opponentDisposition": "Disruption",
+    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Purge and Secure",
+    "deployment": "Dawn of War",
+    "disposition": "Take and Hold",
+    "opponentDisposition": "Reconnaissance",
+    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Inescapable Dominion",
+    "deployment": "Dawn of War",
+    "disposition": "Take and Hold",
+    "opponentDisposition": "Priority Assets",
+    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Unstoppable Force",
+    "deployment": "Dawn of War",
+    "disposition": "Purge the Foe",
+    "opponentDisposition": "Take and Hold",
+    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Meatgrinder",
+    "deployment": "Dawn of War",
+    "disposition": "Purge the Foe",
+    "opponentDisposition": "Purge the Foe",
+    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Punishment",
+    "deployment": "Dawn of War",
+    "disposition": "Purge the Foe",
+    "opponentDisposition": "Disruption",
+    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Consecrate",
+    "deployment": "Dawn of War",
+    "disposition": "Purge the Foe",
+    "opponentDisposition": "Reconnaissance",
+    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Destroyer's Wrath",
+    "deployment": "Dawn of War",
+    "disposition": "Purge the Foe",
+    "opponentDisposition": "Priority Assets",
+    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Death Trap",
+    "deployment": "Dawn of War",
+    "disposition": "Disruption",
+    "opponentDisposition": "Take and Hold",
+    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Delaying Action",
+    "deployment": "Dawn of War",
+    "disposition": "Disruption",
+    "opponentDisposition": "Purge the Foe",
+    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Outmanoeuvre",
+    "deployment": "Dawn of War",
+    "disposition": "Disruption",
+    "opponentDisposition": "Disruption",
+    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Smoke and Mirrors",
+    "deployment": "Dawn of War",
+    "disposition": "Disruption",
+    "opponentDisposition": "Reconnaissance",
+    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Locate and Deny",
+    "deployment": "Dawn of War",
+    "disposition": "Disruption",
+    "opponentDisposition": "Priority Assets",
+    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Reconnaissance Sweep",
+    "deployment": "Dawn of War",
+    "disposition": "Reconnaissance",
+    "opponentDisposition": "Take and Hold",
+    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Triangulation",
+    "deployment": "Dawn of War",
+    "disposition": "Reconnaissance",
+    "opponentDisposition": "Purge the Foe",
+    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Surveil the Foe",
+    "deployment": "Dawn of War",
+    "disposition": "Reconnaissance",
+    "opponentDisposition": "Disruption",
+    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Gather Intel",
+    "deployment": "Dawn of War",
+    "disposition": "Reconnaissance",
+    "opponentDisposition": "Reconnaissance",
+    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Search and Scour",
+    "deployment": "Dawn of War",
+    "disposition": "Reconnaissance",
+    "opponentDisposition": "Priority Assets",
+    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Secure Asset",
+    "deployment": "Dawn of War",
+    "disposition": "Priority Assets",
+    "opponentDisposition": "Take and Hold",
+    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Vital Link",
+    "deployment": "Dawn of War",
+    "disposition": "Priority Assets",
+    "opponentDisposition": "Purge the Foe",
+    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Extract Relic",
+    "deployment": "Dawn of War",
+    "disposition": "Priority Assets",
+    "opponentDisposition": "Disruption",
+    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Vanguard Operation",
+    "deployment": "Dawn of War",
+    "disposition": "Priority Assets",
+    "opponentDisposition": "Reconnaissance",
+    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  },
+  {
+    "name": "Sabotage",
+    "deployment": "Dawn of War",
+    "disposition": "Priority Assets",
+    "opponentDisposition": "Priority Assets",
+    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
+    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
+    "scoringTiming": "As specified by the primary mission card",
+    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+  }
+]

@@ -1,0 +1,99 @@
+{
+  "army": "Space Marines",
+  "detachment": "Gladius Task Force",
+  "edition": "11th",
+  "ruleSource": "https://wahapedia.ru/wh40k11ed/factions/space-marines/",
+  "rules": [
+    {
+      "name": "Combat Doctrines",
+      "category": "Army Rule",
+      "timing": "Start of your Command phase",
+      "summary": "Choose a Combat Doctrine for your Adeptus Astartes units with this rule. It lasts until the start of your next Command phase.",
+      "details": "Normally each doctrine may be selected once per battle. Only one doctrine may be active for a unit at a time, unless a separate rule explicitly says otherwise."
+    },
+    {
+      "name": "Assault Doctrine",
+      "category": "Combat Doctrine",
+      "timing": "While this doctrine is active",
+      "summary": "Advancing does not prevent an affected unit from declaring a charge.",
+      "details": "Applies to friendly Adeptus Astartes units with Combat Doctrines when Assault Doctrine is active."
+    },
+    {
+      "name": "Devastator Doctrine",
+      "category": "Combat Doctrine",
+      "timing": "While this doctrine is active",
+      "summary": "Ranged attacks made by affected units gain the Assault ability.",
+      "details": "Applies to friendly Adeptus Astartes units with Combat Doctrines when Devastator Doctrine is active."
+    },
+    {
+      "name": "Tactical Doctrine",
+      "category": "Combat Doctrine",
+      "timing": "While this doctrine is active",
+      "summary": "Falling back does not prevent an affected unit from shooting or declaring a charge.",
+      "details": "Applies to friendly Adeptus Astartes units with Combat Doctrines when Tactical Doctrine is active."
+    },
+    {
+      "name": "Codex Discipline",
+      "category": "Gladius Task Force",
+      "timing": "Once per battle, additional doctrine selection",
+      "summary": "The Gladius Task Force can choose one Combat Doctrine for an additional use during the battle.",
+      "details": "This is one extra doctrine selection in total, not one extra use of each doctrine."
+    }
+  ],
+  "stratagems": [
+    {
+      "name": "Armour of Contempt",
+      "cp": 1,
+      "phase": "Shooting / Fight",
+      "summary": "Reduce the Armour Penetration of incoming attacks.",
+      "when": "Opponent’s Shooting phase or either Fight phase, when an enemy unit selects one of your units as a target.",
+      "target": "That friendly Adeptus Astartes unit.",
+      "effect": "Worsen the Armour Penetration of attacks made by the targeting enemy unit against your unit by 1 until that enemy unit finishes its attacks."
+    },
+    {
+      "name": "A Worthy Death",
+      "cp": 1,
+      "phase": "Fight",
+      "summary": "Models destroyed before fighting may remain long enough to fight.",
+      "when": "Either Fight phase, when an enemy unit selects one of your units as a target.",
+      "target": "That friendly Adeptus Astartes unit.",
+      "effect": "For each model destroyed before its unit has fought this phase, roll a D6. On 4+, leave that model on the battlefield until its unit fights or the phase ends, whichever comes first, then remove it."
+    },
+    {
+      "name": "Might of Angels",
+      "cp": 1,
+      "phase": "Fight",
+      "summary": "Give a unit’s melee attacks Lance.",
+      "when": "Either Fight phase, when one of your units is selected to fight.",
+      "target": "That friendly Adeptus Astartes unit.",
+      "effect": "The unit’s melee attacks gain Lance for the applicable fight."
+    },
+    {
+      "name": "Adaptive Strategy",
+      "cp": 1,
+      "phase": "Command",
+      "summary": "Activate a Combat Doctrine for a chosen unit.",
+      "when": "Your Command phase.",
+      "target": "One friendly Adeptus Astartes unit.",
+      "effect": "Choose one Combat Doctrine. It becomes active for that unit until the start of your next Command phase."
+    },
+    {
+      "name": "Storm of Devastation",
+      "cp": 1,
+      "phase": "Shooting",
+      "summary": "Give a unit’s ranged attacks Ignores Cover.",
+      "when": "Your Shooting phase, when a friendly unit is selected to shoot.",
+      "target": "That friendly Adeptus Astartes unit.",
+      "effect": "The unit’s ranged attacks gain Ignores Cover for the applicable shooting."
+    },
+    {
+      "name": "Responsive Tactics",
+      "cp": 1,
+      "phase": "Movement",
+      "summary": "Move an unengaged Infantry or Mounted unit when an enemy approaches.",
+      "when": "Opponent’s Movement phase, after an enemy unit ends a move within 8 inches of an eligible unit.",
+      "target": "A friendly, unengaged Adeptus Astartes Infantry or Mounted unit within 8 inches of that enemy unit.",
+      "effect": "That unit can make a Normal move of up to D6 inches."
+    }
+  ]
+}

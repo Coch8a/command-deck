@@ -1,0 +1,212 @@
+[
+  {
+    "id": "a_grievous_blow",
+    "name": "A Grievous Blow",
+    "description": "Destroy an enemy unit whose starting strength was at least 13 models (including attached models).",
+    "timing": "End of either player’s turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "If your opponent has no qualifying units when drawn, you may shuffle this card back and draw a replacement."
+  },
+  {
+    "id": "a_tempting_target",
+    "name": "A Tempting Target",
+    "description": "When drawn, your opponent selects an objective marker in No Man’s Land other than a home objective. Control that nominated marker at the end of your turn.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "Record which objective marker your opponent selected."
+  },
+  {
+    "id": "assassination",
+    "name": "Assassination",
+    "description": "Destroy at least one enemy CHARACTER model during the turn; the card also has a condition covering an opponent whose qualifying characters have already been destroyed.",
+    "timing": "End of either player’s turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "Check the printed mission card for eligibility and timing of the all-characters-destroyed condition."
+  },
+  {
+    "id": "beacon",
+    "name": "Beacon",
+    "description": "Nominate an eligible unit as your beacon. Score if it survives outside your deployment zone; score more if it is also outside your territory.",
+    "timing": "End of opponent’s turn or fifth battle round",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "The card has special handling if the beacon unit is destroyed; consult the printed card."
+  },
+  {
+    "id": "behind_enemy_lines",
+    "name": "Behind Enemy Lines",
+    "description": "Have qualifying units wholly within the enemy deployment zone. One qualifying unit scores 3 VP; two or more can earn 5 VP.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "In battle round 1 you can shuffle this card back and draw a replacement."
+  },
+  {
+    "id": "bring_it_down",
+    "name": "Bring It Down",
+    "description": "Destroy a qualifying enemy VEHICLE or MONSTER model that has a Wounds characteristic of at least 10.",
+    "timing": "End of either player’s turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "If your opponent has no eligible targets when drawn, you can shuffle this card back and draw a replacement."
+  },
+  {
+    "id": "burden_of_trust",
+    "name": "Burden of Trust",
+    "description": "Assign eligible units to guard your home and an Expansion objective. Retain control and keep nominated guarding units within range to earn VP; a contested objective can reduce the award.",
+    "timing": "End of opponent’s turn",
+    "scoreOptions": [
+      2,
+      4
+    ],
+    "points": 4,
+    "specialRule": "Record guarded objectives and nominated units; check printed card for exact nomination and contested conditions."
+  },
+  {
+    "id": "centre_ground",
+    "name": "Centre Ground",
+    "description": "Keep a qualifying unit within 3 inches of the battlefield centre. Earn 3 VP if the enemy has no qualifying unit within 3 inches; 5 VP if none is within 6 inches.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "Check which unit types count for centre control."
+  },
+  {
+    "id": "cleanse",
+    "name": "Cleanse",
+    "description": "Complete the Cleanse objective action on objective markers outside your deployment zone. One successfully cleansed marker earns 2 VP; two or more earn 5 VP.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      2,
+      5
+    ],
+    "points": 5,
+    "specialRule": "When drawn while Plunder is active, you can shuffle one of the two cards back and draw a replacement."
+  },
+  {
+    "id": "defend_stronghold",
+    "name": "Defend Stronghold",
+    "description": "Control your home objective at the end of your opponent’s turn. Score 3 VP for doing so and a further 2 VP if no enemy units are in your deployment zone.",
+    "timing": "End of opponent’s turn, from battle round 2",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "In battle round 1 you can shuffle this card back and draw a replacement."
+  },
+  {
+    "id": "display_of_might",
+    "name": "Display of Might",
+    "description": "Have more qualifying units wholly within No Man’s Land than your opponent. Earn 2 VP at the end of your own turn, or 5 VP at the end of the opponent’s turn.",
+    "timing": "End of your turn or opponent’s turn",
+    "scoreOptions": [
+      2,
+      5
+    ],
+    "points": 5,
+    "specialRule": "You may keep this card for the later, higher-value scoring opportunity."
+  },
+  {
+    "id": "engage_on_all_fronts",
+    "name": "Engage on All Fronts",
+    "description": "Have qualifying units wholly in at least three battlefield quarters, outside 6 inches of the centre, for 3 VP; occupy all four qualifying quarters for 5 VP.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "Units must be wholly within the relevant quarter."
+  },
+  {
+    "id": "forward_position",
+    "name": "Forward Position",
+    "description": "Control forward objective markers toward the enemy, such as the enemy home or relevant Expansion objectives. Centre objectives do not count.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "In battle round 1 you can shuffle this card back and draw a replacement. Check eligible objectives against the mission layout."
+  },
+  {
+    "id": "no_prisoners",
+    "name": "No Prisoners",
+    "description": "Score 2 VP for each enemy unit destroyed this turn, up to the card’s 5 VP maximum.",
+    "timing": "End of either player’s turn",
+    "scoreOptions": [
+      2,
+      4,
+      5
+    ],
+    "points": 5,
+    "specialRule": "The award is capped at 5 VP for this card."
+  },
+  {
+    "id": "outflank",
+    "name": "Outflank",
+    "description": "Have qualifying units near a battlefield edge while outside your territory for 3 VP. Position qualifying units near opposite battlefield edges for 5 VP.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "Check the printed card for precise edge-distance and unit placement requirements."
+  },
+  {
+    "id": "overwhelming_force",
+    "name": "Overwhelming Force",
+    "description": "Destroy enemy units that were within range of an objective marker at the relevant start-of-turn point. Earn 3 VP per qualifying destroyed unit, up to 5 VP.",
+    "timing": "End of either player’s turn",
+    "scoreOptions": [
+      3,
+      5
+    ],
+    "points": 5,
+    "specialRule": "Check precise starting-position condition before recording the score."
+  },
+  {
+    "id": "plunder",
+    "name": "Plunder",
+    "description": "Complete the Plunder objective action using an eligible unit in a terrain area outside your territory.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "When drawn while Cleanse is active, you can shuffle one of the two cards back and draw a replacement."
+  },
+  {
+    "id": "secure_no_mans_land",
+    "name": "Secure No Man's Land",
+    "description": "Control at least two objective markers in No Man’s Land at the end of your turn.",
+    "timing": "End of your turn",
+    "scoreOptions": [
+      5
+    ],
+    "points": 5,
+    "specialRule": "Controlling only one marker does not score this mission."
+  }
+]
