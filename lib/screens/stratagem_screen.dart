@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../models/army_options.dart';
 import '../models/game_models.dart';
-import '../models/detachment_reference.dart';
 import '../widgets/navigation.dart';
 import '../widgets/stratagem_filter.dart';
 
@@ -24,12 +23,11 @@ class _StratagemScreenState extends State<StratagemScreen> {
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
     final supported = state.army == ArmyOptions.supportedArmy;
+    final catalog = state.catalog;
     final entries = <Stratagem>[
-      if (supported && state.detachments.contains('Gladius Task Force'))
-        ...?state.catalog?.stratagems,
-      if (supported)
+      if (supported && catalog != null)
         for (final name in state.detachments)
-          ...DetachmentReference.stratagemsFor(name),
+          ...catalog.stratagemsForDetachment(name),
     ];
     final filtered =
         filterStratagems(entries, search: search, phase: phase, cp: cp);

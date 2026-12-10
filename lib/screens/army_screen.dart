@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../models/army_options.dart';
 import '../models/game_models.dart';
-import '../models/detachment_reference.dart';
 import '../widgets/navigation.dart';
 
 class ArmyScreen extends StatelessWidget {
@@ -14,14 +13,12 @@ class ArmyScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
     final supported = state.army == ArmyOptions.supportedArmy;
+    final catalog = state.catalog;
     final rules = <RuleEntry>[
-      if (supported)
-        ...(state.catalog?.rules ?? <RuleEntry>[]).where((rule) =>
-            rule.category != 'Gladius Task Force' ||
-            state.detachments.contains('Gladius Task Force')),
-      if (supported)
+      if (supported && catalog != null) ...catalog.commonArmyRules,
+      if (supported && catalog != null)
         for (final name in state.detachments)
-          ...DetachmentReference.rulesFor(name),
+          ...catalog.rulesForDetachment(name),
     ];
     return Scaffold(
       appBar: AppBar(title: const Text('Army Rules')),

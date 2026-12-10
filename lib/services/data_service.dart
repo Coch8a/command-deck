@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 
 import '../models/game_models.dart';
+import '../models/detachment_reference.dart';
 
 /// Reference content only; scores and preferences remain local to the device.
 class DataCatalog {
@@ -15,6 +16,8 @@ class DataCatalog {
     required this.armyName,
     required this.detachment,
     this.sources = const {},
+    this.detachmentRules = const {},
+    this.detachmentStratagems = const {},
   });
 
   final List<Mission> missions;
@@ -23,6 +26,31 @@ class DataCatalog {
   final List<Stratagem> stratagems;
   final String armyName;
   final String detachment;
+
+  /// Parsed online detachment records keyed by their exact display names.
+  /// If a named record is absent (older JSON or offline), use local rules.
+  final Map<String, List<RuleEntry>> detachmentRules;
+  final Map<String, List<Stratagem>> detachmentStratagems;
+
+  List<RuleEntry> rulesForDetachment(String name) {
+    final remote = detachmentRules[name];
+    if (remote != null) return remote;
+    if (name == detachment) {
+      return rules.where((entry) => entry.category == name).toList();
+    }
+    return DetachmentReference.rulesFor(name);
+  }
+
+  List<Stratagem> stratagemsForDetachment(String name) {
+    final remote = detachmentStratagems[name];
+    if (remote != null) return remote;
+    if (name == detachment) return stratagems;
+    return DetachmentReference.stratagemsFor(name);
+  }
+
+  /// Army-wide entries, never a detachment's special rule.
+  List<RuleEntry> get commonArmyRules =>
+      rules.where((entry) => entry.category != detachment).toList();
 
   /// One entry per filename: 'online' or 'bundled'.
   final Map<String, String> sources;
@@ -107,12 +135,49 @@ class DataCatalog {
       if (rules.isEmpty || stratagems.isEmpty) {
         throw const FormatException('Missing army rules or stratagems');
       }
-      // Store parsed entries so each file is validated before being accepted.
+      final parsedDetachmentRules = <String, List<RuleEntry>>{};
+      final parsedDetachmentStratagems = <String, List<Stratagem>>{};
+      // Older bundled JSON lacks `detachments`; retain compatibility.
+      // A malformed online detachment record rejects this file and triggers
+      // the existing bundled-data fallback.
+      if (data['detachments'] case final List records) {
+        for (final record in records) {
+          final det = Map<String, dynamic>.from(record as Map);
+          final name = det['name'] as String;
+          if (name.isEmpty || parsedDetachmentRules.containsKey(name)) {
+            throw const FormatException('Invalid or duplicate detachment name');
+          }
+          final detRules = (det['rules'] as List)
+              .map((e) =>
+                  RuleEntry.fromJson(Map<String, dynamic>.from(e as Map)))
+              .toList();
+          final detStratagems = (det['stratagems'] as List)
+              .map((e) =>
+                  Stratagem.fromJson(Map<String, dynamic>.from(e as Map)))
+              .toList();
+          if (detRules.isEmpty || detStratagems.isEmpty) {
+            throw const FormatException('Empty detachment rule set');
+          }
+          // Parse the DP and disposition fields too, so invalid entries
+          // cannot appear to be successfully loaded online.
+          final dp = (det['dp'] as num).toInt();
+          final disposition = det['disposition'] as String;
+          if (dp <= 0 || disposition.isEmpty) {
+            throw const FormatException('Invalid detachment metadata');
+          }
+          parsedDetachmentRules[name] = detRules;
+          parsedDetachmentStratagems[name] = detStratagems;
+        }
+      } else if (data.containsKey('detachments')) {
+        throw const FormatException('Invalid detachment list');
+      }
       return <String, dynamic>{
         'army': data['army'] as String,
         'detachment': data['detachment'] as String,
         'rules': rules,
         'stratagems': stratagems,
+        'detachmentRules': parsedDetachmentRules,
+        'detachmentStratagems': parsedDetachmentStratagems,
       };
     }
 
@@ -128,6 +193,10 @@ class DataCatalog {
         armyName: spaceMarines['army'] as String,
         detachment: spaceMarines['detachment'] as String,
         sources: sources,
+        detachmentRules:
+            spaceMarines['detachmentRules'] as Map<String, List<RuleEntry>>,
+        detachmentStratagems: spaceMarines['detachmentStratagems']
+            as Map<String, List<Stratagem>>,
       );
     } finally {
       if (ownClient) httpClient.close();
