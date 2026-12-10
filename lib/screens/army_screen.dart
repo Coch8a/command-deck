@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../models/army_options.dart';
 import '../models/game_models.dart';
+import '../models/detachment_reference.dart';
 import '../widgets/navigation.dart';
 
 class ArmyScreen extends StatelessWidget {
@@ -12,9 +13,16 @@ class ArmyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
-    final supported = ArmyOptions.hasBundledRules(state.army, state.detachment);
-    final rules =
-        supported ? (state.catalog?.rules ?? <RuleEntry>[]) : <RuleEntry>[];
+    final supported = state.army == ArmyOptions.supportedArmy;
+    final rules = <RuleEntry>[
+      if (supported)
+        ...(state.catalog?.rules ?? <RuleEntry>[]).where((rule) =>
+            rule.category != 'Gladius Task Force' ||
+            state.detachments.contains('Gladius Task Force')),
+      if (supported)
+        for (final name in state.detachments)
+          ...DetachmentReference.rulesFor(name),
+    ];
     return Scaffold(
       appBar: AppBar(title: const Text('Army Rules')),
       bottomNavigationBar: const GameNavigation(index: 2),
@@ -24,9 +32,9 @@ class ArmyScreen extends StatelessWidget {
           Text(state.army,
               style:
                   const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
-          Text(state.detachment.isEmpty
+          Text(state.detachments.isEmpty
               ? 'No detachment selected'
-              : state.detachment),
+              : state.detachments.join(' + ')),
           const SizedBox(height: 16),
           if (rules.isEmpty)
             const Text(

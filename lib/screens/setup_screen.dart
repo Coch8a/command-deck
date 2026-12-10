@@ -4,6 +4,7 @@ import '../providers/game_provider.dart';
 import '../models/army_options.dart';
 import 'game_screen.dart';
 import '../widgets/deployment_reference.dart';
+import '../widgets/detachment_selector.dart';
 
 class SetupScreen extends StatefulWidget {
   const SetupScreen({super.key});
@@ -32,7 +33,7 @@ class _SetupScreenState extends State<SetupScreen> {
   String deployment = 'Dawn of War';
   int? gameSize;
   String? selectedArmy;
-  String? selectedDetachment;
+  List<String>? selectedDetachments;
 
   @override
   Widget build(BuildContext context) {
@@ -49,12 +50,9 @@ class _SetupScreenState extends State<SetupScreen> {
     final selected = options.isNotEmpty ? options.first : missions.first;
     final selectedSize = gameSize ?? state.defaultGameSize;
     final army = selectedArmy ?? state.defaultArmy;
-    final detachments = ArmyOptions.detachmentsFor(army);
-    final detachment = detachments.contains(selectedDetachment)
-        ? selectedDetachment!
-        : (selectedArmy == null && detachments.contains(state.defaultDetachment)
-            ? state.defaultDetachment
-            : detachments.first);
+    final chosen = selectedDetachments ??
+        (selectedArmy == null ? state.defaultDetachments : <String>[]);
+    final selectedNames = ArmyOptions.sanitize(army, selectedSize, chosen);
     return Scaffold(
       appBar: AppBar(title: const Text('New Game')),
       body: ListView(padding: const EdgeInsets.all(16), children: [
@@ -68,28 +66,20 @@ class _SetupScreenState extends State<SetupScreen> {
               .toList(),
           onChanged: (value) => setState(() {
             selectedArmy = value;
-            selectedDetachment = ArmyOptions.initialDetachment(value ?? army);
+            selectedDetachments = value == ArmyOptions.supportedArmy
+                ? [ArmyOptions.supportedDetachment]
+                : <String>[];
           }),
         ),
         const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          key: ValueKey('setupDetachment-$army'),
-          initialValue: detachment,
-          isExpanded: true,
-          decoration: const InputDecoration(labelText: 'Detachment'),
-          items: detachments
-              .map((name) => DropdownMenuItem(
-                    value: name,
-                    child: Text(name.isEmpty ? 'No detachment selected' : name),
-                  ))
-              .toList(),
-          onChanged: (value) => setState(() => selectedDetachment = value),
+        DetachmentSelector(
+          army: army,
+          gameSize: selectedSize,
+          selected: selectedNames,
+          onChanged: (value) => setState(() => selectedDetachments = value),
         ),
-        if (!ArmyOptions.hasBundledRules(army, detachment))
-          const Padding(
-              padding: EdgeInsets.only(top: 6),
-              child: Text(
-                  'Army rules and stratagems are not available for this selection.')),
+        if (army == ArmyOptions.supportedArmy && selectedNames.isEmpty)
+          const Text('Choose at least one detachment.'),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           key: const ValueKey('ownDisposition'),
@@ -154,44 +144,55 @@ class _SetupScreenState extends State<SetupScreen> {
           items: [1000, 2000, 3000]
               .map((e) => DropdownMenuItem(value: e, child: Text('$e points')))
               .toList(),
-          onChanged: (v) => setState(() => gameSize = v),
+          onChanged: (v) => setState(() {
+            gameSize = v;
+            selectedDetachments =
+                ArmyOptions.sanitize(army, v ?? selectedSize, selectedNames);
+          }),
         ),
         const SizedBox(height: 24),
         ElevatedButton(
-            onPressed: () async {
-              if (state.hasGame) {
-                final ok = await showDialog<bool>(
-                    context: context,
-                    builder: (_) => AlertDialog(
-                          title: const Text('Replace current game?'),
-                          content: const Text(
-                              'Starting a new match overwrites the saved match.'),
-                          actions: [
-                            TextButton(
-                                onPressed: () => Navigator.pop(context, false),
-                                child: const Text('Cancel')),
-                            TextButton(
-                                onPressed: () => Navigator.pop(context, true),
-                                child: const Text('Replace')),
-                          ],
-                        ));
-                if (ok != true || !context.mounted) return;
-              }
-              state.startGame(
-                selectedArmy: army,
-                selectedDetachment: detachment,
-                selectedMission: selected.name,
-                selectedSize: selectedSize,
-                selectedDeployment: deployment,
-                selectedDisposition: ownDisposition,
-                selectedOpponentDisposition: opponentDisposition,
-              );
-              if (!context.mounted) return;
-              Navigator.pushAndRemoveUntil(
-                  context,
-                  MaterialPageRoute<void>(builder: (_) => const GameScreen()),
-                  (r) => r.isFirst);
-            },
+            onPressed: army == ArmyOptions.supportedArmy &&
+                    !ArmyOptions.isValidSelection(
+                        army, selectedSize, selectedNames)
+                ? null
+                : () async {
+                    if (state.hasGame) {
+                      final ok = await showDialog<bool>(
+                          context: context,
+                          builder: (_) => AlertDialog(
+                                title: const Text('Replace current game?'),
+                                content: const Text(
+                                    'Starting a new match overwrites the saved match.'),
+                                actions: [
+                                  TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(context, false),
+                                      child: const Text('Cancel')),
+                                  TextButton(
+                                      onPressed: () =>
+                                          Navigator.pop(context, true),
+                                      child: const Text('Replace')),
+                                ],
+                              ));
+                      if (ok != true || !context.mounted) return;
+                    }
+                    state.startGame(
+                      selectedArmy: army,
+                      selectedDetachments: selectedNames,
+                      selectedMission: selected.name,
+                      selectedSize: selectedSize,
+                      selectedDeployment: deployment,
+                      selectedDisposition: ownDisposition,
+                      selectedOpponentDisposition: opponentDisposition,
+                    );
+                    if (!context.mounted) return;
+                    Navigator.pushAndRemoveUntil(
+                        context,
+                        MaterialPageRoute<void>(
+                            builder: (_) => const GameScreen()),
+                        (r) => r.isFirst);
+                  },
             child: const Text('Start Game')),
       ]),
     );

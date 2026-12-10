@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../models/army_options.dart';
 import '../providers/game_provider.dart';
 import '../theme/crt_preferences.dart';
+import '../widgets/detachment_selector.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -16,7 +17,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   bool? dark;
   int? size;
   String? army;
-  String? detachment;
+  List<String>? detachments;
   bool? inches;
   TextEditingController? url;
   bool saving = false;
@@ -31,18 +32,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (saving) return;
     setState(() => saving = true);
     final selectedArmy = army ?? state.defaultArmy;
-    final choices = ArmyOptions.detachmentsFor(selectedArmy);
-    final selectedDetachment = choices.contains(detachment)
-        ? detachment!
-        : (army == null && choices.contains(state.defaultDetachment)
-            ? state.defaultDetachment
-            : choices.first);
+    final selectedSize = size ?? state.defaultGameSize;
+    final selectedNames = ArmyOptions.sanitize(selectedArmy, selectedSize,
+        detachments ?? (army == null ? state.defaultDetachments : <String>[]));
+    if (selectedArmy == ArmyOptions.supportedArmy &&
+        !ArmyOptions.isValidSelection(
+            selectedArmy, selectedSize, selectedNames)) {
+      if (mounted) setState(() => saving = false);
+      return;
+    }
     try {
       await state.updateSettings(
         dark: dark ?? state.darkTheme,
         size: size ?? state.defaultGameSize,
         army: selectedArmy,
-        detachment: selectedDetachment,
+        detachments: selectedNames,
         inches: inches ?? state.showInchMeasurements,
         url: url!.text,
       );
@@ -60,13 +64,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final crt = context.watch<CrtPreferences>();
     url ??= TextEditingController(text: state.remoteDataUrl);
     final selectedArmy = army ?? state.defaultArmy;
-    final possibleDetachments = ArmyOptions.detachmentsFor(selectedArmy);
-    final selectedDetachment = possibleDetachments.contains(detachment)
-        ? detachment!
-        : (army == null && possibleDetachments.contains(state.defaultDetachment)
-            ? state.defaultDetachment
-            : possibleDetachments.first);
-
+    final selectedSize = size ?? state.defaultGameSize;
+    final selectedNames = ArmyOptions.sanitize(
+      selectedArmy,
+      selectedSize,
+      detachments ?? (army == null ? state.defaultDetachments : <String>[]),
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('Settings')),
       body: ListView(
@@ -124,30 +127,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 .toList(),
             onChanged: (value) => setState(() {
               army = value;
-              detachment = ArmyOptions.initialDetachment(value ?? selectedArmy);
+              detachments = value == ArmyOptions.supportedArmy
+                  ? [ArmyOptions.supportedDetachment]
+                  : <String>[];
             }),
           ),
           const SizedBox(height: 16),
-          DropdownButtonFormField<String>(
-            key: ValueKey('defaultDetachment-$selectedArmy'),
-            initialValue: selectedDetachment,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: 'Default detachment'),
-            items: possibleDetachments
-                .map((name) => DropdownMenuItem(
-                      value: name,
-                      child:
-                          Text(name.isEmpty ? 'No detachment selected' : name),
-                    ))
-                .toList(),
-            onChanged: (value) => setState(() => detachment = value),
+          DetachmentSelector(
+            army: selectedArmy,
+            gameSize: selectedSize,
+            selected: selectedNames,
+            onChanged: (value) => setState(() => detachments = value),
           ),
-          if (!ArmyOptions.hasBundledRules(selectedArmy, selectedDetachment))
-            const Padding(
-              padding: EdgeInsets.only(top: 6),
-              child:
-                  Text('Rules reference not yet available for this selection.'),
-            ),
+          if (selectedArmy == ArmyOptions.supportedArmy &&
+              selectedNames.isEmpty)
+            const Text('Choose at least one detachment before saving.'),
           const SizedBox(height: 16),
           DropdownButtonFormField<int>(
             initialValue: size ?? state.defaultGameSize,
@@ -156,7 +150,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 .map(
                     (n) => DropdownMenuItem(value: n, child: Text('$n points')))
                 .toList(),
-            onChanged: (value) => setState(() => size = value),
+            onChanged: (value) => setState(() {
+              size = value;
+              detachments = ArmyOptions.sanitize(
+                  selectedArmy, value ?? selectedSize, selectedNames);
+            }),
           ),
           const SizedBox(height: 16),
           CheckboxListTile(

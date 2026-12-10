@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
 import '../models/army_options.dart';
 import '../models/game_models.dart';
+import '../models/detachment_reference.dart';
 import '../widgets/navigation.dart';
 import '../widgets/stratagem_filter.dart';
 
@@ -22,10 +23,14 @@ class _StratagemScreenState extends State<StratagemScreen> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
-    final supported = ArmyOptions.hasBundledRules(state.army, state.detachment);
-    final entries = supported
-        ? (state.catalog?.stratagems ?? <Stratagem>[])
-        : <Stratagem>[];
+    final supported = state.army == ArmyOptions.supportedArmy;
+    final entries = <Stratagem>[
+      if (supported && state.detachments.contains('Gladius Task Force'))
+        ...?state.catalog?.stratagems,
+      if (supported)
+        for (final name in state.detachments)
+          ...DetachmentReference.stratagemsFor(name),
+    ];
     final filtered =
         filterStratagems(entries, search: search, phase: phase, cp: cp);
     return Scaffold(
@@ -37,9 +42,9 @@ class _StratagemScreenState extends State<StratagemScreen> {
           Text(state.army,
               style:
                   const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-          Text(state.detachment.isEmpty
+          Text(state.detachments.isEmpty
               ? 'No detachment selected'
-              : state.detachment),
+              : state.detachments.join(' + ')),
           if (!supported)
             const Text(
                 'No stratagem reference is available for this selection.'),

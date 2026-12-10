@@ -14,6 +14,7 @@ class GameProvider extends ChangeNotifier {
   int defaultGameSize = 2000;
   String defaultArmy = ArmyOptions.supportedArmy;
   String defaultDetachment = ArmyOptions.supportedDetachment;
+  List<String> defaultDetachments = [ArmyOptions.supportedDetachment];
   bool showInchMeasurements = true;
   String remoteDataUrl = '';
   DateTime? lastDataRefresh;
@@ -29,6 +30,7 @@ class GameProvider extends ChangeNotifier {
   bool hasGame = false;
   String army = 'Space Marines';
   String detachment = 'Gladius Task Force';
+  List<String> detachments = [ArmyOptions.supportedDetachment];
   String mission = 'Battlefield Dominance';
   String deployment = 'Dawn of War';
   String disposition = 'Take and Hold';
@@ -77,6 +79,18 @@ class GameProvider extends ChangeNotifier {
           ArmyOptions.detachmentsFor(defaultArmy).contains(savedDetachment)
               ? savedDetachment!
               : ArmyOptions.initialDetachment(defaultArmy);
+      final savedDefaults = _prefs?.getStringList('defaultDetachments');
+      defaultDetachments = ArmyOptions.sanitize(
+        defaultArmy,
+        defaultGameSize,
+        savedDefaults ?? [defaultDetachment],
+      );
+      if (defaultArmy == ArmyOptions.supportedArmy &&
+          defaultDetachments.isEmpty) {
+        defaultDetachments = [ArmyOptions.supportedDetachment];
+      }
+      defaultDetachment =
+          defaultDetachments.isEmpty ? '' : defaultDetachments.first;
       showInchMeasurements = _prefs?.getBool('showInchMeasurements') ?? true;
       remoteDataUrl = _prefs?.getString('remoteDataUrl') ?? '';
       catalog = await DataCatalog.load(baseUrl: remoteDataUrl);
@@ -114,6 +128,7 @@ class GameProvider extends ChangeNotifier {
     required String url,
     String? army,
     String? detachment,
+    List<String>? detachments,
     bool? inches,
   }) async {
     darkTheme = dark;
@@ -121,9 +136,16 @@ class GameProvider extends ChangeNotifier {
     remoteDataUrl = url.trim();
     if (army != null && ArmyOptions.armies.contains(army)) {
       defaultArmy = army;
-      defaultDetachment = ArmyOptions.detachmentsFor(army).contains(detachment)
-          ? detachment!
-          : ArmyOptions.initialDetachment(army);
+      final requested = detachments ??
+          [
+            if (detachment != null) detachment else ...defaultDetachments,
+          ];
+      defaultDetachments = ArmyOptions.sanitize(army, size, requested);
+      if (army == ArmyOptions.supportedArmy && defaultDetachments.isEmpty) {
+        defaultDetachments = [ArmyOptions.supportedDetachment];
+      }
+      defaultDetachment =
+          defaultDetachments.isEmpty ? '' : defaultDetachments.first;
     }
     if (inches != null) showInchMeasurements = inches;
     notifyListeners();
@@ -134,6 +156,7 @@ class GameProvider extends ChangeNotifier {
         prefs.setInt('defaultGameSize', defaultGameSize),
         prefs.setString('defaultArmy', defaultArmy),
         prefs.setString('defaultDetachment', defaultDetachment),
+        prefs.setStringList('defaultDetachments', defaultDetachments),
         prefs.setBool('showInchMeasurements', showInchMeasurements),
         prefs.setString('remoteDataUrl', remoteDataUrl),
       ]);
@@ -153,7 +176,8 @@ class GameProvider extends ChangeNotifier {
       String? selectedDisposition,
       String? selectedOpponentDisposition,
       String? selectedArmy,
-      String? selectedDetachment}) {
+      String? selectedDetachment,
+      List<String>? selectedDetachments}) {
     final list = catalog?.secondaries ?? [];
     mission = selectedMission;
     final match =
@@ -167,14 +191,18 @@ class GameProvider extends ChangeNotifier {
         'Take and Hold';
     army =
         ArmyOptions.armies.contains(selectedArmy) ? selectedArmy! : defaultArmy;
-    detachment = ArmyOptions.detachmentsFor(army).contains(selectedDetachment)
-        ? selectedDetachment!
-        : (selectedArmy == null
-            ? defaultDetachment
-            : ArmyOptions.initialDetachment(army));
-    if (!ArmyOptions.detachmentsFor(army).contains(detachment)) {
-      detachment = ArmyOptions.initialDetachment(army);
+    final requested = selectedDetachments ??
+        [
+          if (selectedDetachment != null)
+            selectedDetachment
+          else
+            ...defaultDetachments,
+        ];
+    detachments = ArmyOptions.sanitize(army, selectedSize, requested);
+    if (army == ArmyOptions.supportedArmy && detachments.isEmpty) {
+      detachments = [ArmyOptions.supportedDetachment];
     }
+    detachment = detachments.isEmpty ? '' : detachments.first;
     gameSize = selectedSize;
     hasGame = true;
     round = 1;
@@ -457,6 +485,7 @@ class GameProvider extends ChangeNotifier {
           'hasGame': hasGame,
           'army': army,
           'detachment': detachment,
+          'detachments': detachments,
           'mission': mission,
           'deployment': deployment,
           'disposition': disposition,
@@ -483,6 +512,15 @@ class GameProvider extends ChangeNotifier {
     hasGame = j['hasGame'] == true;
     army = j['army'] as String? ?? army;
     detachment = j['detachment'] as String? ?? detachment;
+    // Older saved games stored one detachment as a string.
+    final savedNames =
+        (j['detachments'] as List?)?.cast<String>() ?? [detachment];
+    final restoredSize = (j['gameSize'] as num?)?.toInt() ?? gameSize;
+    detachments = ArmyOptions.sanitize(army, restoredSize, savedNames);
+    if (army == ArmyOptions.supportedArmy && detachments.isEmpty) {
+      detachments = [ArmyOptions.supportedDetachment];
+    }
+    detachment = detachments.isEmpty ? '' : detachments.first;
     mission = j['mission'] as String? ?? mission;
     deployment = j['deployment'] as String? ?? deployment;
     disposition = j['disposition'] as String? ?? disposition;
