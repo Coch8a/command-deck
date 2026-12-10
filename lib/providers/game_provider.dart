@@ -16,6 +16,16 @@ class GameProvider extends ChangeNotifier {
   String defaultDetachment = ArmyOptions.supportedDetachment;
   bool showInchMeasurements = true;
   String remoteDataUrl = '';
+  DateTime? lastDataRefresh;
+  String get dataSourceSummary {
+    final data = catalog;
+    if (data == null) return 'Data unavailable';
+    if (remoteDataUrl.isEmpty) return 'Bundled data (no HTTPS URL configured)';
+    if (data.onlineCount == 3) return 'Online: all 3 files retrieved';
+    if (data.onlineCount == 0) return 'Offline fallback: all 3 bundled files';
+    return 'Mixed: ${data.onlineCount} online, ${data.bundledCount} bundled';
+  }
+
   bool hasGame = false;
   String army = 'Space Marines';
   String detachment = 'Gladius Task Force';
@@ -70,9 +80,11 @@ class GameProvider extends ChangeNotifier {
       showInchMeasurements = _prefs?.getBool('showInchMeasurements') ?? true;
       remoteDataUrl = _prefs?.getString('remoteDataUrl') ?? '';
       catalog = await DataCatalog.load(baseUrl: remoteDataUrl);
+      lastDataRefresh = DateTime.now();
       final saved = _prefs?.getString('currentGame');
-      if (saved != null)
+      if (saved != null) {
         _restore(Map<String, dynamic>.from(jsonDecode(saved) as Map));
+      }
     } catch (e) {
       loadError = 'Unable to load game data: $e';
     } finally {
@@ -87,6 +99,7 @@ class GameProvider extends ChangeNotifier {
     notifyListeners();
     try {
       catalog = await DataCatalog.load(baseUrl: remoteDataUrl);
+      lastDataRefresh = DateTime.now();
     } catch (e) {
       loadError = '$e';
     } finally {
@@ -281,8 +294,9 @@ class GameProvider extends ChangeNotifier {
   }
 
   bool drawOne() {
-    if (!hasGame || phase != 'command' || drawsUsed >= 2 || remaining.isEmpty)
+    if (!hasGame || phase != 'command' || drawsUsed >= 2 || remaining.isEmpty) {
       return false;
+    }
     _checkpoint();
     active.add(remaining.removeLast());
     drawsUsed++;
@@ -292,8 +306,9 @@ class GameProvider extends ChangeNotifier {
   }
 
   int drawTwo() {
-    if (!hasGame || phase != 'command' || drawsUsed >= 2 || remaining.isEmpty)
+    if (!hasGame || phase != 'command' || drawsUsed >= 2 || remaining.isEmpty) {
       return 0;
+    }
     _checkpoint();
     var count = 0;
     while (drawsUsed < 2 && remaining.isNotEmpty) {
@@ -325,7 +340,9 @@ class GameProvider extends ChangeNotifier {
         phase != 'command' ||
         redrawUsed ||
         cp < 1 ||
-        remaining.isEmpty) return false;
+        remaining.isEmpty) {
+      return false;
+    }
     final index = active.indexWhere((e) => e.id == id);
     if (index < 0) return false;
     _checkpoint();
@@ -357,11 +374,15 @@ class GameProvider extends ChangeNotifier {
     if (!eligible.contains(name)) return false;
     if (<String>{'behind_enemy_lines', 'defend_stronghold', 'forward_position'}
             .contains(name) &&
-        round != 1) return false;
-    if (name == 'cleanse' && !active.any((e) => e.id == 'plunder'))
+        round != 1) {
       return false;
-    if (name == 'plunder' && !active.any((e) => e.id == 'cleanse'))
+    }
+    if (name == 'cleanse' && !active.any((e) => e.id == 'plunder')) {
       return false;
+    }
+    if (name == 'plunder' && !active.any((e) => e.id == 'cleanse')) {
+      return false;
+    }
     _checkpoint();
     final card = active.removeAt(index);
     remaining.add(card);
@@ -373,8 +394,9 @@ class GameProvider extends ChangeNotifier {
 
   // One CP total for one or more cards discarded at end of your turn.
   bool discardForCp(List<String> ids) {
-    if (!hasGame || phase != 'end' || endTurnCpClaimed || ids.isEmpty)
+    if (!hasGame || phase != 'end' || endTurnCpClaimed || ids.isEmpty) {
       return false;
+    }
     if (ids.toSet().length != ids.length) return false;
     if (!ids.every((id) => active.any((e) => e.id == id))) return false;
     _checkpoint();
@@ -409,8 +431,9 @@ class GameProvider extends ChangeNotifier {
     if (index < 0) return false;
     final card = active[index];
     // Only a scoring option on the card is valid (legacy cards use the old range).
-    if (card.scoreOptions.isNotEmpty && !card.scoreOptions.contains(award))
+    if (card.scoreOptions.isNotEmpty && !card.scoreOptions.contains(award)) {
       return false;
+    }
     if (award < 0 || award > allowedAward(card)) return false;
     _checkpoint();
     active.removeAt(index);
