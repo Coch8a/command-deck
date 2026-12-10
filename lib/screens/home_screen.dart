@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
@@ -38,30 +39,34 @@ class HomeScreen extends StatelessWidget {
                               Text(state.loadError!,
                                   textAlign: TextAlign.center),
                             ElevatedButton(
-                                onPressed: state.catalog == null
-                                    ? null
-                                    : () => Navigator.push(
-                                        context,
-                                        MaterialPageRoute<void>(
-                                            builder: (_) =>
-                                                const SetupScreen())),
+                                onPressed: SoundEffects.press(
+                                    state.catalog == null
+                                        ? null
+                                        : () => Navigator.push(
+                                            context,
+                                            MaterialPageRoute<void>(
+                                                builder: (_) =>
+                                                    const SetupScreen()))),
                                 child: const Text('New Game')),
                             if (state.hasGame) ...[
                               const SizedBox(height: 10),
                               OutlinedButton(
-                                  onPressed: () => Navigator.push(
-                                      context,
-                                      MaterialPageRoute<void>(
-                                          builder: (_) => const GameScreen())),
+                                  onPressed: SoundEffects.press(() =>
+                                      Navigator.push(
+                                          context,
+                                          MaterialPageRoute<void>(
+                                              builder: (_) =>
+                                                  const GameScreen()))),
                                   child: const Text('Continue Game')),
                             ],
                             const SizedBox(height: 10),
                             OutlinedButton(
-                                onPressed: () => Navigator.push(
-                                    context,
-                                    MaterialPageRoute<void>(
-                                        builder: (_) =>
-                                            const SettingsScreen())),
+                                onPressed: SoundEffects.press(() =>
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute<void>(
+                                            builder: (_) =>
+                                                const SettingsScreen()))),
                                 child: const Text('Settings')),
                             const SizedBox(height: 20),
                           ]))),

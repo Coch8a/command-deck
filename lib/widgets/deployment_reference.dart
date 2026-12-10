@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
@@ -54,9 +55,9 @@ class _DeploymentReferenceState extends State<DeploymentReference> {
         subtitle:
             const Text('Hide or show the measurement marks on the diagram.'),
         value: showInches,
-        onChanged: (value) => context
+        onChanged: SoundEffects.selection((value) => context
             .read<GameProvider>()
-            .setShowInchMeasurements(value ?? false),
+            .setShowInchMeasurements(value ?? false)),
         controlAffinity: ListTileControlAffinity.leading,
       ),
       if (file != null)

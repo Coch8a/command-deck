@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
@@ -18,7 +19,7 @@ class GameScreen extends StatelessWidget {
       IconButton(
         tooltip: 'Remove 1 VP',
         icon: const Icon(Icons.remove, size: 18),
-        onPressed: canDecrease ? onDecrease : null,
+        onPressed: SoundEffects.press(canDecrease ? onDecrease : null),
         constraints: const BoxConstraints(minWidth: 30, minHeight: 40),
         padding: EdgeInsets.zero,
         visualDensity: VisualDensity.compact,
@@ -32,7 +33,7 @@ class GameScreen extends StatelessWidget {
       IconButton(
         tooltip: 'Add 1 VP',
         icon: const Icon(Icons.add, size: 18),
-        onPressed: canIncrease ? onIncrease : null,
+        onPressed: SoundEffects.press(canIncrease ? onIncrease : null),
         constraints: const BoxConstraints(minWidth: 30, minHeight: 40),
         padding: EdgeInsets.zero,
         visualDensity: VisualDensity.compact,
@@ -110,12 +111,22 @@ class GameScreen extends StatelessWidget {
     final state = context.watch<GameProvider>();
     if (!state.hasGame) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Score Sheet')),
+        appBar: AppBar(
+            title: Row(children: const [
+          Icon(Icons.track_changes, size: 18),
+          SizedBox(width: 8),
+          Text('Score Sheet')
+        ])),
         body: const Center(child: Text('Start a new game from Home.')),
       );
     }
     return Scaffold(
-      appBar: AppBar(title: const Text('Command Deck · Score Sheet')),
+      appBar: AppBar(
+          title: Row(children: const [
+        Icon(Icons.track_changes, size: 18),
+        SizedBox(width: 8),
+        Text('Command Deck · Score Sheet')
+      ])),
       bottomNavigationBar: const GameNavigation(index: 0),
       body: ListView(padding: const EdgeInsets.all(12), children: [
         Text('${state.army} / ${state.detachment}',
@@ -128,17 +139,17 @@ class GameScreen extends StatelessWidget {
           Row(children: [
             IconButton(
                 tooltip: 'Previous round',
-                onPressed: state.round > 1
+                onPressed: SoundEffects.press(state.round > 1
                     ? () => state.changeRound(state.round - 1)
-                    : null,
+                    : null),
                 icon: const Icon(Icons.remove)),
             Text('${state.round} / 5',
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             IconButton(
                 tooltip: 'Next round',
-                onPressed: state.round < 5
+                onPressed: SoundEffects.press(state.round < 5
                     ? () => state.changeRound(state.round + 1)
-                    : null,
+                    : null),
                 icon: const Icon(Icons.add)),
           ]),
         ]),
@@ -147,12 +158,14 @@ class GameScreen extends StatelessWidget {
               style: TextStyle(fontWeight: FontWeight.bold)),
           Row(children: [
             IconButton(
-                onPressed: () => state.changeCp(state.cp - 1),
+                onPressed:
+                    SoundEffects.press(() => state.changeCp(state.cp - 1)),
                 icon: const Icon(Icons.remove)),
             Text('${state.cp}',
                 style: const TextStyle(fontWeight: FontWeight.bold)),
             IconButton(
-                onPressed: () => state.changeCp(state.cp + 1),
+                onPressed:
+                    SoundEffects.press(() => state.changeCp(state.cp + 1)),
                 icon: const Icon(Icons.add)),
           ]),
         ]),
@@ -172,8 +185,10 @@ class GameScreen extends StatelessWidget {
               title: Text(card.name),
               subtitle: Text('Up to ${card.points} VP')),
         OutlinedButton(
-          onPressed: () => Navigator.pushReplacement(context,
-              MaterialPageRoute<void>(builder: (_) => const SecondaryScreen())),
+          onPressed: SoundEffects.press(() => Navigator.pushReplacement(
+              context,
+              MaterialPageRoute<void>(
+                  builder: (_) => const SecondaryScreen()))),
           child: const Text('Manage Secondary Deck'),
         ),
         const SizedBox(height: 14),
@@ -181,11 +196,13 @@ class GameScreen extends StatelessWidget {
           const Text('Other VP'),
           Row(children: [
             IconButton(
-                onPressed: () => state.changeBonus(state.bonus - 1),
+                onPressed: SoundEffects.press(
+                    () => state.changeBonus(state.bonus - 1)),
                 icon: const Icon(Icons.remove)),
             Text('${state.bonus}'),
             IconButton(
-                onPressed: () => state.changeBonus(state.bonus + 1),
+                onPressed: SoundEffects.press(
+                    () => state.changeBonus(state.bonus + 1)),
                 icon: const Icon(Icons.add)),
           ]),
         ]),

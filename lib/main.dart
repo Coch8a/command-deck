@@ -2,13 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/game_provider.dart';
+import 'services/sound_effects.dart';
 import 'screens/home_screen.dart';
 import 'theme/command_deck_theme.dart';
 import 'theme/crt_preferences.dart';
 import 'widgets/crt_overlay.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SoundEffects.initialize();
   runApp(
     MultiProvider(
       providers: [

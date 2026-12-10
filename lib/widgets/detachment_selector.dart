@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../models/army_options.dart';
@@ -133,9 +134,9 @@ class DetachmentSelector extends StatelessWidget {
                   IconButton(
                     tooltip: 'Remove $name',
                     icon: const Icon(Icons.close),
-                    onPressed: () => onChanged(
-                      selected.where((item) => item != name).toList(),
-                    ),
+                    onPressed: SoundEffects.press(() => onChanged(
+                          selected.where((item) => item != name).toList(),
+                        )),
                   ),
                 ],
               ),
@@ -143,7 +144,8 @@ class DetachmentSelector extends StatelessWidget {
           ),
         OutlinedButton.icon(
           key: const ValueKey('add-detachment-button'),
-          onPressed: hasRoom ? () => _openPicker(context) : null,
+          onPressed:
+              SoundEffects.press(hasRoom ? () => _openPicker(context) : null),
           icon: const Icon(Icons.add),
           label: const Text('Add Detachment'),
         ),
@@ -248,9 +250,9 @@ class _DetachmentPickerDialogState extends State<_DetachmentPickerDialog> {
                             padding: const EdgeInsets.only(bottom: 8),
                             child: OutlinedButton(
                               key: ValueKey('picker-${option.name}'),
-                              onPressed: enabled
+                              onPressed: SoundEffects.press(enabled
                                   ? () => Navigator.pop(context, option.name)
-                                  : null,
+                                  : null),
                               child: Padding(
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 10),
@@ -285,7 +287,7 @@ class _DetachmentPickerDialogState extends State<_DetachmentPickerDialog> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  onPressed: () => Navigator.pop(context),
+                  onPressed: SoundEffects.press(() => Navigator.pop(context)),
                   child: const Text('Cancel'),
                 ),
               ),

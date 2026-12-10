@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../providers/game_provider.dart';
@@ -64,19 +65,22 @@ class _SetupScreenState extends State<SetupScreen> {
           items: ArmyOptions.armies
               .map((name) => DropdownMenuItem(value: name, child: Text(name)))
               .toList(),
-          onChanged: (value) => setState(() {
-            selectedArmy = value;
-            selectedDetachments = value == ArmyOptions.supportedArmy
-                ? [ArmyOptions.supportedDetachment]
-                : <String>[];
-          }),
+          onChanged: SoundEffects.selection((value) => setState(() {
+                selectedArmy = value;
+                selectedDetachments = value == ArmyOptions.supportedArmy
+                    ? [ArmyOptions.supportedDetachment]
+                    : <String>[];
+              })),
         ),
         const SizedBox(height: 16),
         DetachmentSelector(
           army: army,
           gameSize: selectedSize,
           selected: selectedNames,
-          onChanged: (value) => setState(() => selectedDetachments = value),
+          onChanged: (value) {
+            SoundEffects.toggle();
+            setState(() => selectedDetachments = value);
+          },
         ),
         if (army == ArmyOptions.supportedArmy && selectedNames.isEmpty)
           const Text('Choose at least one detachment.'),
@@ -90,9 +94,9 @@ class _SetupScreenState extends State<SetupScreen> {
           items: dispositions
               .map((d) => DropdownMenuItem(value: d, child: Text(d)))
               .toList(),
-          onChanged: (v) {
+          onChanged: SoundEffects.selection((v) {
             if (v != null) setState(() => ownDisposition = v);
-          },
+          }),
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
@@ -104,9 +108,9 @@ class _SetupScreenState extends State<SetupScreen> {
           items: dispositions
               .map((d) => DropdownMenuItem(value: d, child: Text(d)))
               .toList(),
-          onChanged: (v) {
+          onChanged: SoundEffects.selection((v) {
             if (v != null) setState(() => opponentDisposition = v);
-          },
+          }),
         ),
         const SizedBox(height: 16),
         const Text('Primary Mission',
@@ -125,9 +129,9 @@ class _SetupScreenState extends State<SetupScreen> {
           items: deployments
               .map((d) => DropdownMenuItem(value: d, child: Text(d)))
               .toList(),
-          onChanged: (v) {
+          onChanged: SoundEffects.selection((v) {
             if (v != null) setState(() => deployment = v);
-          },
+          }),
         ),
         const SizedBox(height: 12),
         const Text('Deployment Preview',
@@ -144,15 +148,16 @@ class _SetupScreenState extends State<SetupScreen> {
           items: [1000, 2000, 3000]
               .map((e) => DropdownMenuItem(value: e, child: Text('$e points')))
               .toList(),
-          onChanged: (v) => setState(() {
-            gameSize = v;
-            selectedDetachments =
-                ArmyOptions.sanitize(army, v ?? selectedSize, selectedNames);
-          }),
+          onChanged: SoundEffects.selection((v) => setState(() {
+                gameSize = v;
+                selectedDetachments = ArmyOptions.sanitize(
+                    army, v ?? selectedSize, selectedNames);
+              })),
         ),
         const SizedBox(height: 24),
         ElevatedButton(
-            onPressed: army == ArmyOptions.supportedArmy &&
+            onPressed: SoundEffects.confirmation(army ==
+                        ArmyOptions.supportedArmy &&
                     !ArmyOptions.isValidSelection(
                         army, selectedSize, selectedNames)
                 ? null
@@ -166,12 +171,12 @@ class _SetupScreenState extends State<SetupScreen> {
                                     'Starting a new match overwrites the saved match.'),
                                 actions: [
                                   TextButton(
-                                      onPressed: () =>
-                                          Navigator.pop(context, false),
+                                      onPressed: SoundEffects.press(
+                                          () => Navigator.pop(context, false)),
                                       child: const Text('Cancel')),
                                   TextButton(
-                                      onPressed: () =>
-                                          Navigator.pop(context, true),
+                                      onPressed: SoundEffects.press(
+                                          () => Navigator.pop(context, true)),
                                       child: const Text('Replace')),
                                 ],
                               ));
@@ -192,7 +197,7 @@ class _SetupScreenState extends State<SetupScreen> {
                         MaterialPageRoute<void>(
                             builder: (_) => const GameScreen()),
                         (r) => r.isFirst);
-                  },
+                  }),
             child: const Text('Start Game')),
       ]),
     );

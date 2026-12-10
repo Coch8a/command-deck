@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import '../models/game_models.dart';
@@ -35,14 +36,15 @@ class SecondaryScreen extends StatelessWidget {
                     Wrap(spacing: 8, children: [
                       for (final value in choices)
                         OutlinedButton(
-                            onPressed: () =>
-                                Navigator.pop(dialogContext, value),
+                            onPressed: SoundEffects.press(
+                                () => Navigator.pop(dialogContext, value)),
                             child: Text('$value VP'))
                     ]),
                   ]),
               actions: [
                 TextButton(
-                    onPressed: () => Navigator.pop(dialogContext),
+                    onPressed:
+                        SoundEffects.press(() => Navigator.pop(dialogContext)),
                     child: const Text('Cancel'))
               ],
             ));
@@ -67,23 +69,24 @@ class SecondaryScreen extends StatelessWidget {
                       CheckboxListTile(
                         title: Text(card.name),
                         value: ids.contains(card.id),
-                        onChanged: (v) => change(() {
-                          if (v == true) {
-                            ids.add(card.id);
-                          } else {
-                            ids.remove(card.id);
-                          }
-                        }),
+                        onChanged: SoundEffects.selection((v) => change(() {
+                              if (v == true) {
+                                ids.add(card.id);
+                              } else {
+                                ids.remove(card.id);
+                              }
+                            })),
                       ),
                   ])),
                   actions: [
                     TextButton(
-                        onPressed: () => Navigator.pop(dialogContext),
+                        onPressed: SoundEffects.press(
+                            () => Navigator.pop(dialogContext)),
                         child: const Text('Cancel')),
                     TextButton(
-                        onPressed: ids.isEmpty
+                        onPressed: SoundEffects.press(ids.isEmpty
                             ? null
-                            : () => Navigator.pop(dialogContext, ids.toList()),
+                            : () => Navigator.pop(dialogContext, ids.toList())),
                         child: const Text('Discard and gain 1 CP')),
                   ],
                 )));
@@ -100,10 +103,11 @@ class SecondaryScreen extends StatelessWidget {
                   '${card.specialRule}\n\nConfirm that the special condition is met. This replacement costs no CP.'),
               actions: [
                 TextButton(
-                    onPressed: () => Navigator.pop(c, false),
+                    onPressed:
+                        SoundEffects.press(() => Navigator.pop(c, false)),
                     child: const Text('Cancel')),
                 TextButton(
-                    onPressed: () => Navigator.pop(c, true),
+                    onPressed: SoundEffects.press(() => Navigator.pop(c, true)),
                     child: const Text('Replace')),
               ],
             ));
@@ -123,7 +127,12 @@ class SecondaryScreen extends StatelessWidget {
     final inCommand = state.phase == 'command';
     final inEnd = state.phase == 'end';
     return Scaffold(
-      appBar: AppBar(title: const Text('Tactical Secondary Deck')),
+      appBar: AppBar(
+          title: Row(children: const [
+        Icon(Icons.layers_outlined, size: 18),
+        SizedBox(width: 8),
+        Text('Tactical Secondary Deck')
+      ])),
       bottomNavigationBar: const GameNavigation(index: 4),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Text(
@@ -135,38 +144,40 @@ class SecondaryScreen extends StatelessWidget {
         const SizedBox(height: 8),
         if (inCommand) ...[
           ElevatedButton(
-              onPressed: state.drawsUsed >= 2 || state.remaining.isEmpty
-                  ? null
-                  : state.drawTwo,
+              onPressed: SoundEffects.confirmation(
+                  state.drawsUsed >= 2 || state.remaining.isEmpty
+                      ? null
+                      : state.drawTwo),
               child:
                   Text('Draw secondaries (${2 - state.drawsUsed} remaining)')),
           OutlinedButton(
-              onPressed: state.remaining.isEmpty ||
+              onPressed: SoundEffects.press(state.remaining.isEmpty ||
                       state.redrawUsed ||
                       state.cp < 1 ||
                       state.active.isEmpty
                   ? null
-                  : () => _selectRedraw(context, state),
+                  : () => _selectRedraw(context, state)),
               child: const Text(
                   'Replace 1 active card for 1 CP (once per battle)')),
           OutlinedButton(
-              onPressed: state.beginPlay,
+              onPressed: SoundEffects.press(state.beginPlay),
               child: const Text('Finish Command phase')),
         ] else if (!inEnd) ...[
           OutlinedButton(
-              onPressed: state.beginEndTurn,
+              onPressed: SoundEffects.press(state.beginEndTurn),
               child: const Text('Go to end of turn')),
         ] else ...[
           OutlinedButton(
-              onPressed: state.endTurnCpClaimed || state.active.isEmpty
-                  ? null
-                  : () => _discardForCp(context, state),
+              onPressed: SoundEffects.press(
+                  state.endTurnCpClaimed || state.active.isEmpty
+                      ? null
+                      : () => _discardForCp(context, state)),
               child: const Text('Discard cards for 1 CP (once per turn)')),
           const Text(
               'Use the battle-round control on the score sheet to start the next round.'),
         ],
         OutlinedButton(
-            onPressed: state.undoSecondaryAction,
+            onPressed: SoundEffects.press(state.undoSecondaryAction),
             child: const Text('Undo previous deck action')),
         const Divider(height: 28),
         const Text('ACTIVE MISSIONS',
@@ -198,7 +209,8 @@ class SecondaryScreen extends StatelessWidget {
                         const SizedBox(height: 12),
                         Wrap(spacing: 8, runSpacing: 8, children: [
                           ElevatedButton(
-                              onPressed: () => _score(context, state, card),
+                              onPressed: SoundEffects.press(
+                                  () => _score(context, state, card)),
                               child: const Text('Score and complete')),
                           if (inCommand &&
                               state.remaining.isNotEmpty &&
@@ -212,8 +224,8 @@ class SecondaryScreen extends StatelessWidget {
                                 'plunder'
                               }.contains(card.id))
                             OutlinedButton(
-                                onPressed: () =>
-                                    _confirmSpecial(context, state, card),
+                                onPressed: SoundEffects.press(() =>
+                                    _confirmSpecial(context, state, card)),
                                 child: const Text('Special replacement')),
                         ]),
                       ]))),
@@ -240,7 +252,8 @@ class SecondaryScreen extends StatelessWidget {
               children: [
                 for (final card in state.active)
                   SimpleDialogOption(
-                      onPressed: () => Navigator.pop(c, card.id),
+                      onPressed:
+                          SoundEffects.press(() => Navigator.pop(c, card.id)),
                       child: Text(card.name))
               ],
             ));

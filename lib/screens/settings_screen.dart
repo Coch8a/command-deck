@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -75,28 +76,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          const Text('Sound Effects',
+              style: TextStyle(fontWeight: FontWeight.bold)),
+          ValueListenableBuilder<bool>(
+            valueListenable: SoundEffects.enabled,
+            builder: (context, soundEnabled, _) => SwitchListTile(
+              title: const Text('Mute sound effects'),
+              value: !soundEnabled,
+              onChanged: (muted) {
+                if (muted) {
+                  SoundEffects.toggle();
+                  SoundEffects.setEnabled(false);
+                } else {
+                  SoundEffects.setEnabled(true);
+                  SoundEffects.toggle();
+                }
+              },
+            ),
+          ),
+          const SizedBox(height: 12),
           const Text('Display Appearance',
               style: TextStyle(fontWeight: FontWeight.bold)),
           SwitchListTile(
             title: const Text('P31 phosphor CRT theme'),
             subtitle: const Text('Yellow-green terminal display'),
             value: crt.enabled,
-            onChanged: (value) => crt.setEnabled(value),
+            onChanged: SoundEffects.selection((value) => crt.setEnabled(value)),
           ),
           SwitchListTile(
             title: const Text('Horizontal scanlines'),
             value: crt.scanlines,
-            onChanged: crt.enabled ? (value) => crt.setScanlines(value) : null,
+            onChanged: SoundEffects.selection(
+                crt.enabled ? (value) => crt.setScanlines(value) : null),
           ),
           SwitchListTile(
             title: const Text('Moving refresh band'),
             value: crt.movingBand,
-            onChanged: crt.enabled ? (value) => crt.setMovingBand(value) : null,
+            onChanged: SoundEffects.selection(
+                crt.enabled ? (value) => crt.setMovingBand(value) : null),
           ),
           SwitchListTile(
             title: const Text('Phosphor text glow'),
             value: crt.textGlow,
-            onChanged: crt.enabled ? (value) => crt.setTextGlow(value) : null,
+            onChanged: SoundEffects.selection(
+                crt.enabled ? (value) => crt.setTextGlow(value) : null),
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -114,7 +137,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           SwitchListTile(
             title: const Text('Dark theme (when CRT disabled)'),
             value: dark ?? state.darkTheme,
-            onChanged: (value) => setState(() => dark = value),
+            onChanged:
+                SoundEffects.selection((value) => setState(() => dark = value)),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
@@ -125,19 +149,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
             items: ArmyOptions.armies
                 .map((name) => DropdownMenuItem(value: name, child: Text(name)))
                 .toList(),
-            onChanged: (value) => setState(() {
-              army = value;
-              detachments = value == ArmyOptions.supportedArmy
-                  ? [ArmyOptions.supportedDetachment]
-                  : <String>[];
-            }),
+            onChanged: SoundEffects.selection((value) => setState(() {
+                  army = value;
+                  detachments = value == ArmyOptions.supportedArmy
+                      ? [ArmyOptions.supportedDetachment]
+                      : <String>[];
+                })),
           ),
           const SizedBox(height: 16),
           DetachmentSelector(
             army: selectedArmy,
             gameSize: selectedSize,
             selected: selectedNames,
-            onChanged: (value) => setState(() => detachments = value),
+            onChanged: (value) {
+              SoundEffects.toggle();
+              setState(() => detachments = value);
+            },
           ),
           if (selectedArmy == ArmyOptions.supportedArmy &&
               selectedNames.isEmpty)
@@ -150,18 +177,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 .map(
                     (n) => DropdownMenuItem(value: n, child: Text('$n points')))
                 .toList(),
-            onChanged: (value) => setState(() {
-              size = value;
-              detachments = ArmyOptions.sanitize(
-                  selectedArmy, value ?? selectedSize, selectedNames);
-            }),
+            onChanged: SoundEffects.selection((value) => setState(() {
+                  size = value;
+                  detachments = ArmyOptions.sanitize(
+                      selectedArmy, value ?? selectedSize, selectedNames);
+                })),
           ),
           const SizedBox(height: 16),
           CheckboxListTile(
             contentPadding: EdgeInsets.zero,
             title: const Text('Show inch measurements by default'),
             value: inches ?? state.showInchMeasurements,
-            onChanged: (value) => setState(() => inches = value ?? true),
+            onChanged: SoundEffects.selection(
+                (value) => setState(() => inches = value ?? true)),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -183,12 +211,14 @@ class _SettingsScreenState extends State<SettingsScreen> {
           if (state.loadError != null) Text('Data error: ${state.loadError}'),
           const SizedBox(height: 16),
           OutlinedButton(
-            onPressed: saving ? null : () => _save(state, close: false),
+            onPressed: SoundEffects.confirmation(
+                saving ? null : () => _save(state, close: false)),
             child: Text(saving ? 'Refreshing...' : 'Refresh Game Data'),
           ),
           const SizedBox(height: 12),
           ElevatedButton(
-            onPressed: saving ? null : () => _save(state, close: true),
+            onPressed: SoundEffects.confirmation(
+                saving ? null : () => _save(state, close: true)),
             child: Text(saving ? 'Saving...' : 'Save Settings'),
           ),
         ],

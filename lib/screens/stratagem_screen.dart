@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -32,7 +33,12 @@ class _StratagemScreenState extends State<StratagemScreen> {
     final filtered =
         filterStratagems(entries, search: search, phase: phase, cp: cp);
     return Scaffold(
-      appBar: AppBar(title: const Text('Stratagems')),
+      appBar: AppBar(
+          title: Row(children: const [
+        Icon(Icons.bolt_outlined, size: 18),
+        SizedBox(width: 8),
+        Text('Stratagems')
+      ])),
       bottomNavigationBar: const GameNavigation(index: 3),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -63,7 +69,8 @@ class _StratagemScreenState extends State<StratagemScreen> {
               ChoiceChip(
                 label: Text(option),
                 selected: phase == option,
-                onSelected: (_) => setState(() => phase = option),
+                onSelected: SoundEffects.selection(
+                    (_) => setState(() => phase = option)),
               ),
           ]),
           const SizedBox(height: 8),
@@ -71,20 +78,24 @@ class _StratagemScreenState extends State<StratagemScreen> {
             ChoiceChip(
                 label: const Text('Any CP'),
                 selected: cp == null,
-                onSelected: (_) => setState(() => cp = null)),
+                onSelected:
+                    SoundEffects.selection((_) => setState(() => cp = null))),
             ChoiceChip(
                 label: const Text('1 CP'),
                 selected: cp == 1,
-                onSelected: (_) => setState(() => cp = 1)),
+                onSelected:
+                    SoundEffects.selection((_) => setState(() => cp = 1))),
             ChoiceChip(
                 label: const Text('2 CP'),
                 selected: cp == 2,
-                onSelected: (_) => setState(() => cp = 2)),
+                onSelected:
+                    SoundEffects.selection((_) => setState(() => cp = 2))),
           ]),
           const SizedBox(height: 12),
           Text('${filtered.length} stratagems'),
           for (final entry in filtered)
             ExpansionTile(
+              onExpansionChanged: (_) => SoundEffects.toggle(),
               tilePadding: EdgeInsets.zero,
               title: Text('${entry.name} · ${entry.cp} CP'),
               subtitle: Text(entry.phase),

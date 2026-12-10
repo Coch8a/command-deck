@@ -13,7 +13,12 @@ class MissionScreen extends StatelessWidget {
     final mission = state.selectedMission;
     const heading = TextStyle(fontWeight: FontWeight.bold, fontSize: 16);
     return Scaffold(
-      appBar: AppBar(title: const Text('Mission')),
+      appBar: AppBar(
+          title: Row(children: const [
+        Icon(Icons.map_outlined, size: 18),
+        SizedBox(width: 8),
+        Text('Mission')
+      ])),
       bottomNavigationBar: const GameNavigation(index: 1),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Text(mission?.name ?? state.mission,

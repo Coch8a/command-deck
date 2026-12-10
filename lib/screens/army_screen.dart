@@ -1,3 +1,4 @@
+import '../services/sound_effects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
@@ -21,7 +22,12 @@ class ArmyScreen extends StatelessWidget {
           ...catalog.rulesForDetachment(name),
     ];
     return Scaffold(
-      appBar: AppBar(title: const Text('Army Rules')),
+      appBar: AppBar(
+          title: Row(children: const [
+        Icon(Icons.menu_book_outlined, size: 18),
+        SizedBox(width: 8),
+        Text('Army Rules')
+      ])),
       bottomNavigationBar: const GameNavigation(index: 2),
       body: ListView(
         padding: const EdgeInsets.all(16),
@@ -38,6 +44,7 @@ class ArmyScreen extends StatelessWidget {
                 'No rules reference is available for the selected army and detachment.'),
           for (final rule in rules)
             ExpansionTile(
+              onExpansionChanged: (_) => SoundEffects.toggle(),
               tilePadding: EdgeInsets.zero,
               title: Text(rule.name),
               subtitle: Text(rule.category),
