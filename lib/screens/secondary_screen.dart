@@ -131,7 +131,9 @@ class SecondaryScreen extends StatelessWidget {
           title: Row(children: const [
         Icon(Icons.layers_outlined, size: 18),
         SizedBox(width: 8),
-        Text('Tactical Secondary Deck')
+        Flexible(
+            child: Text('Tactical Secondaries',
+                maxLines: 1, overflow: TextOverflow.ellipsis))
       ])),
       bottomNavigationBar: const GameNavigation(index: 4),
       body: ListView(padding: const EdgeInsets.all(16), children: [

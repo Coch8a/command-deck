@@ -112,7 +112,7 @@ class GameScreen extends StatelessWidget {
     if (!state.hasGame) {
       return Scaffold(
         appBar: AppBar(
-            title: Row(children: const [
+            title: Row(mainAxisSize: MainAxisSize.min, children: const [
           Icon(Icons.track_changes, size: 18),
           SizedBox(width: 8),
           Text('Score Sheet')
@@ -122,10 +122,10 @@ class GameScreen extends StatelessWidget {
     }
     return Scaffold(
       appBar: AppBar(
-          title: Row(children: const [
+          title: Row(mainAxisSize: MainAxisSize.min, children: const [
         Icon(Icons.track_changes, size: 18),
         SizedBox(width: 8),
-        Text('Command Deck · Score Sheet')
+        Text('Score Sheet')
       ])),
       bottomNavigationBar: const GameNavigation(index: 0),
       body: ListView(padding: const EdgeInsets.all(12), children: [

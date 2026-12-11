@@ -67,9 +67,12 @@ class _SetupScreenState extends State<SetupScreen> {
               .toList(),
           onChanged: SoundEffects.selection((value) => setState(() {
                 selectedArmy = value;
-                selectedDetachments = value == ArmyOptions.supportedArmy
-                    ? [ArmyOptions.supportedDetachment]
-                    : <String>[];
+                selectedDetachments = value == null
+                    ? <String>[]
+                    : [
+                        if (ArmyOptions.initialDetachment(value).isNotEmpty)
+                          ArmyOptions.initialDetachment(value),
+                      ];
               })),
         ),
         const SizedBox(height: 16),
@@ -82,7 +85,7 @@ class _SetupScreenState extends State<SetupScreen> {
             setState(() => selectedDetachments = value);
           },
         ),
-        if (army == ArmyOptions.supportedArmy && selectedNames.isEmpty)
+        if (ArmyOptions.optionsFor(army).isNotEmpty && selectedNames.isEmpty)
           const Text('Choose at least one detachment.'),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
@@ -156,8 +159,8 @@ class _SetupScreenState extends State<SetupScreen> {
         ),
         const SizedBox(height: 24),
         ElevatedButton(
-            onPressed: SoundEffects.confirmation(army ==
-                        ArmyOptions.supportedArmy &&
+            onPressed: SoundEffects.confirmation(ArmyOptions.optionsFor(army)
+                        .isNotEmpty &&
                     !ArmyOptions.isValidSelection(
                         army, selectedSize, selectedNames)
                 ? null

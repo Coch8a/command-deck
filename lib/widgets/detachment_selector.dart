@@ -58,7 +58,8 @@ class DetachmentSelector extends StatelessWidget {
     final hasRoom = options.any(_canAdd);
     final special = gameSize <= 1000 &&
         selected.length == 1 &&
-        selected.first == ArmyOptions.supportedDetachment;
+        ArmyOptions.optionsFor(army)
+            .any((option) => option.name == selected.first && option.dp == 3);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,

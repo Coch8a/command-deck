@@ -95,5 +95,331 @@
       "target": "A friendly, unengaged Adeptus Astartes Infantry or Mounted unit within 8 inches of that enemy unit.",
       "effect": "That unit can make a Normal move of up to D6 inches."
     }
+  ],
+  "detachments": [
+    {
+      "name": "Gladius Task Force",
+      "dp": 3,
+      "disposition": "Priority Assets",
+      "rules": [
+        {
+          "name": "Codex Discipline",
+          "category": "Gladius Task Force",
+          "timing": "Once per battle, additional doctrine selection",
+          "summary": "The Gladius Task Force can choose one Combat Doctrine for an additional use during the battle.",
+          "details": "This is one extra doctrine selection in total, not one extra use of each doctrine."
+        }
+      ],
+      "stratagems": [
+        {
+          "name": "Armour of Contempt",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Reduce the Armour Penetration of incoming attacks.",
+          "when": "Opponent’s Shooting phase or either Fight phase, when an enemy unit selects one of your units as a target.",
+          "target": "That friendly Adeptus Astartes unit.",
+          "effect": "Worsen the Armour Penetration of attacks made by the targeting enemy unit against your unit by 1 until that enemy unit finishes its attacks."
+        },
+        {
+          "name": "A Worthy Death",
+          "cp": 1,
+          "phase": "Fight",
+          "summary": "Models destroyed before fighting may remain long enough to fight.",
+          "when": "Either Fight phase, when an enemy unit selects one of your units as a target.",
+          "target": "That friendly Adeptus Astartes unit.",
+          "effect": "For each model destroyed before its unit has fought this phase, roll a D6. On 4+, leave that model on the battlefield until its unit fights or the phase ends, whichever comes first, then remove it."
+        },
+        {
+          "name": "Might of Angels",
+          "cp": 1,
+          "phase": "Fight",
+          "summary": "Give a unit’s melee attacks Lance.",
+          "when": "Either Fight phase, when one of your units is selected to fight.",
+          "target": "That friendly Adeptus Astartes unit.",
+          "effect": "The unit’s melee attacks gain Lance for the applicable fight."
+        },
+        {
+          "name": "Adaptive Strategy",
+          "cp": 1,
+          "phase": "Command",
+          "summary": "Activate a Combat Doctrine for a chosen unit.",
+          "when": "Your Command phase.",
+          "target": "One friendly Adeptus Astartes unit.",
+          "effect": "Choose one Combat Doctrine. It becomes active for that unit until the start of your next Command phase."
+        },
+        {
+          "name": "Storm of Devastation",
+          "cp": 1,
+          "phase": "Shooting",
+          "summary": "Give a unit’s ranged attacks Ignores Cover.",
+          "when": "Your Shooting phase, when a friendly unit is selected to shoot.",
+          "target": "That friendly Adeptus Astartes unit.",
+          "effect": "The unit’s ranged attacks gain Ignores Cover for the applicable shooting."
+        },
+        {
+          "name": "Responsive Tactics",
+          "cp": 1,
+          "phase": "Movement",
+          "summary": "Move an unengaged Infantry or Mounted unit when an enemy approaches.",
+          "when": "Opponent’s Movement phase, after an enemy unit ends a move within 8 inches of an eligible unit.",
+          "target": "A friendly, unengaged Adeptus Astartes Infantry or Mounted unit within 8 inches of that enemy unit.",
+          "effect": "That unit can make a Normal move of up to D6 inches."
+        }
+      ]
+    },
+    {
+      "name": "Medusa's Wrath",
+      "dp": 2,
+      "disposition": "Purge the Foe",
+      "rules": [
+        {
+          "name": "Medusa's Wrath — detachment rule",
+          "category": "Medusa's Wrath",
+          "timing": "While attacking",
+          "summary": "When an eligible Adeptus Astartes unit shoots or fights, it can re-roll one hit, wound, or damage roll.",
+          "details": "While the unit is within 6 inches of Cannok Var or Iron Father Feirros, it can instead re-roll one of each roll type."
+        }
+      ],
+      "stratagems": [
+        {
+          "name": "Methodical Brutality",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Boost a unit’s attacks.",
+          "when": "When an eligible unit shoots or fights.",
+          "target": "One friendly Adeptus Astartes unit.",
+          "effect": "Its attacks gain Sustained Hits 1. If it is a Vehicle, it also gains +1 to wound."
+        },
+        {
+          "name": "Spirits of Iron",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Protect against mortal wounds.",
+          "when": "When an eligible unit is attacked.",
+          "target": "One friendly Adeptus Astartes unit.",
+          "effect": "The unit has Feel No Pain 5+ against mortal wounds for the rest of the phase."
+        },
+        {
+          "name": "Ancient Fury",
+          "cp": 1,
+          "phase": "Command",
+          "summary": "Empower a Dreadnought until your next Command phase.",
+          "when": "Your Command phase.",
+          "target": "One friendly Dreadnought unit.",
+          "effect": "That unit gains +1 to hit and improved battlefield performance until your next Command phase."
+        },
+        {
+          "name": "Unbowed Conviction",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Ignore penalties when damaged.",
+          "when": "When an eligible unit below Starting Strength shoots or fights.",
+          "target": "One friendly Adeptus Astartes unit below Starting Strength.",
+          "effect": "Ignore modifiers to its skills, Hit rolls and Wound rolls until your next Command phase."
+        }
+      ]
+    },
+    {
+      "name": "Ironclad Champions",
+      "dp": 1,
+      "disposition": "Priority Assets",
+      "rules": [
+        {
+          "name": "Enduring Vengeance",
+          "category": "Ironclad Champions",
+          "timing": "Passive",
+          "summary": "Your Dreadnought units can re-roll Hit rolls of 1.",
+          "details": "This is the Ironclad Champions detachment rule."
+        }
+      ],
+      "stratagems": [
+        {
+          "name": "Adamantine Terror",
+          "cp": 1,
+          "phase": "Fight",
+          "summary": "Force Battle-shock tests against engaged enemies.",
+          "when": "At the start of either Fight phase.",
+          "target": "One friendly Dreadnought unit.",
+          "effect": "Enemy units engaged with it take a Battle-shock test with a -1 modifier."
+        },
+        {
+          "name": "Mercy Is Weakness",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Give a Dreadnought Lethal Hits or Sustained Hits 1.",
+          "when": "When the Dreadnought is selected to shoot or fight.",
+          "target": "One friendly Dreadnought unit.",
+          "effect": "Choose Lethal Hits or Sustained Hits 1 for the applicable attacks."
+        },
+        {
+          "name": "Unstoppable Advance",
+          "cp": 1,
+          "phase": "Movement / Charge",
+          "summary": "Give a moving or charging Dreadnought Mobile.",
+          "when": "When an eligible Dreadnought moves or declares a charge.",
+          "target": "One friendly Dreadnought unit.",
+          "effect": "The unit gains Mobile for the applicable move or charge."
+        }
+      ]
+    }
+  ],
+  "additionalArmies": [
+    {
+      "army": "Adeptus Mechanicus",
+      "detachment": "Haloscreed Battle Clade",
+      "edition": "11th",
+      "ruleSource": "https://wahapedia.ru/wh40k11ed/factions/adeptus-mechanicus/",
+      "rules": [
+        {
+          "name": "Doctrina Imperatives",
+          "category": "Army Rule",
+          "timing": "Start of each battle round",
+          "summary": "Choose one Doctrina Imperative to be active for the round for your Adeptus Mechanicus units with this rule.",
+          "details": "Protector and Conqueror are the available imperatives. Their effects apply to units with the Doctrina Imperatives ability while the respective imperative is active."
+        },
+        {
+          "name": "Protector Imperative",
+          "category": "Doctrina",
+          "timing": "While active",
+          "summary": "Ranged weapons gain Heavy and improve their Ballistic Skill; nearby Battleline support also makes the unit harder to hit in melee.",
+          "details": "Ranged weapons gain Heavy and improve Ballistic Skill by 1. If the unit is Battleline or within 6 inches of a friendly Adeptus Mechanicus Battleline unit, subtract 1 from Hit rolls for melee attacks targeting it."
+        },
+        {
+          "name": "Conqueror Imperative",
+          "category": "Doctrina",
+          "timing": "While active",
+          "summary": "Ranged weapons gain Assault and melee weapons improve their Weapon Skill; nearby Battleline support also improves Armour Penetration.",
+          "details": "Ranged weapons gain Assault and melee weapons improve Weapon Skill by 1. If the unit is Battleline or within 6 inches of a friendly Adeptus Mechanicus Battleline unit, improve the Armour Penetration of its attacks by 1."
+        }
+      ],
+      "stratagems": [
+        {
+          "name": "Eradication Protocols",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Improve the unit’s offensive output.",
+          "when": "Your Shooting phase or the Fight phase.",
+          "target": "One Adeptus Mechanicus unit that has not been selected to shoot or fight this phase.",
+          "effect": "Re-roll Wound rolls of 1, and Halo Override units also re-roll Hit rolls of 1 until the end of the phase."
+        },
+        {
+          "name": "Targeting Override",
+          "cp": 1,
+          "phase": "Shooting / Fight",
+          "summary": "Turn accurate fire into critical strikes.",
+          "when": "Your Shooting phase or the Fight phase.",
+          "target": "One Adeptus Mechanicus unit that has not been selected to shoot or fight this phase.",
+          "effect": "Unmodified Hit rolls of 5+ score Critical Hits until the end of the phase."
+        },
+        {
+          "name": "Neural Overload",
+          "cp": 1,
+          "phase": "Movement",
+          "summary": "Apply an Override ability directly to a unit.",
+          "when": "Your Movement phase.",
+          "target": "One Adeptus Mechanicus unit.",
+          "effect": "Choose one Override ability for that unit until your next Command phase. Halo Override units suffer D3 mortal wounds when you do this."
+        },
+        {
+          "name": "Aggressive Impulse",
+          "cp": 1,
+          "phase": "Movement",
+          "summary": "A Skorpius Dunerider pushes forward and still enables an assault.",
+          "when": "Your Movement phase.",
+          "target": "One Skorpius Dunerider that has not been selected to move this phase.",
+          "effect": "Units that disembark from it after it makes a Normal move can still declare a charge this turn."
+        },
+        {
+          "name": "Guided Retreat",
+          "cp": 1,
+          "phase": "Movement",
+          "summary": "Fall back under guidance without losing momentum.",
+          "when": "Your Movement phase.",
+          "target": "One Adeptus Mechanicus unit.",
+          "effect": "That unit can shoot and charge in a turn in which it Fell Back; Halo Override units can also re-roll Desperate Escape tests."
+        },
+        {
+          "name": "Analytical Divination",
+          "cp": 1,
+          "phase": "Movement",
+          "summary": "Reposition nearby infantry in response to an enemy move.",
+          "when": "Your opponent’s Movement phase, just after an enemy unit ends a Normal, Advance or Fall Back move nearby.",
+          "target": "One Adeptus Mechanicus Infantry unit, excluding Kataphrons, within 8 inches of that enemy unit and not in Engagement Range.",
+          "effect": "Make a Normal move of up to D6 inches, or up to 6 inches instead if the unit has Halo Override."
+        }
+      ],
+      "detachments": [
+        {
+          "name": "Haloscreed Battle Clade",
+          "dp": 3,
+          "disposition": "Priority Assets",
+          "rules": [
+            {
+              "name": "Noospheric Transference",
+              "category": "Haloscreed Battle Clade",
+              "timing": "Your Command phase",
+              "summary": "Select a small number of Adeptus Mechanicus units to gain Halo Override until your next Command phase.",
+              "details": "Choose 1 unit at Incursion, 2 at Strike Force, or 3 at Onslaught. Then choose one Override for those Halo Override units: Electromotive Energisation (+2 inches Move), Microactuator Bracing (+1 Toughness), Predation Protocols (can charge after Advancing), or Muted Servomotors (Stealth)."
+            }
+          ],
+          "stratagems": [
+            {
+              "name": "Eradication Protocols",
+              "cp": 1,
+              "phase": "Shooting / Fight",
+              "summary": "Improve the unit’s offensive output.",
+              "when": "Your Shooting phase or the Fight phase.",
+              "target": "One Adeptus Mechanicus unit that has not been selected to shoot or fight this phase.",
+              "effect": "Re-roll Wound rolls of 1, and Halo Override units also re-roll Hit rolls of 1 until the end of the phase."
+            },
+            {
+              "name": "Targeting Override",
+              "cp": 1,
+              "phase": "Shooting / Fight",
+              "summary": "Turn accurate fire into critical strikes.",
+              "when": "Your Shooting phase or the Fight phase.",
+              "target": "One Adeptus Mechanicus unit that has not been selected to shoot or fight this phase.",
+              "effect": "Unmodified Hit rolls of 5+ score Critical Hits until the end of the phase."
+            },
+            {
+              "name": "Neural Overload",
+              "cp": 1,
+              "phase": "Movement",
+              "summary": "Apply an Override ability directly to a unit.",
+              "when": "Your Movement phase.",
+              "target": "One Adeptus Mechanicus unit.",
+              "effect": "Choose one Override ability for that unit until your next Command phase. Halo Override units suffer D3 mortal wounds when you do this."
+            },
+            {
+              "name": "Aggressive Impulse",
+              "cp": 1,
+              "phase": "Movement",
+              "summary": "A Skorpius Dunerider pushes forward and still enables an assault.",
+              "when": "Your Movement phase.",
+              "target": "One Skorpius Dunerider that has not been selected to move this phase.",
+              "effect": "Units that disembark from it after it makes a Normal move can still declare a charge this turn."
+            },
+            {
+              "name": "Guided Retreat",
+              "cp": 1,
+              "phase": "Movement",
+              "summary": "Fall back under guidance without losing momentum.",
+              "when": "Your Movement phase.",
+              "target": "One Adeptus Mechanicus unit.",
+              "effect": "That unit can shoot and charge in a turn in which it Fell Back; Halo Override units can also re-roll Desperate Escape tests."
+            },
+            {
+              "name": "Analytical Divination",
+              "cp": 1,
+              "phase": "Movement",
+              "summary": "Reposition nearby infantry in response to an enemy move.",
+              "when": "Your opponent’s Movement phase, just after an enemy unit ends a Normal, Advance or Fall Back move nearby.",
+              "target": "One Adeptus Mechanicus Infantry unit, excluding Kataphrons, within 8 inches of that enemy unit and not in Engagement Range.",
+              "effect": "Make a Normal move of up to D6 inches, or up to 6 inches instead if the unit has Halo Override."
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

@@ -4,249 +4,249 @@
     "deployment": "Dawn of War",
     "disposition": "Take and Hold",
     "opponentDisposition": "Take and Hold",
-    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Control objectives and maintain territorial superiority.",
+    "scoring": "Rounds 1–2, end of your turn: 2 VP if you control more objectives than your opponent.\nRounds 2–5, Command phase (round 5 uses its end-of-turn scoring window): 3 VP for each objective you control; if you also control your home objective, score another 2 VP for each other objective you control.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Immovable Object",
     "deployment": "Dawn of War",
     "disposition": "Take and Hold",
     "opponentDisposition": "Purge the Foe",
-    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Hold central objectives and maintain your position.",
+    "scoring": "End of your turn: 3 VP if you control at least one central objective.\nRounds 2–4, your Command phase: 5 VP per objective you control other than your home objective.\nRound 5, end of your turn: 5 VP per objective you control other than your home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Determined Acquisition",
     "deployment": "Dawn of War",
     "disposition": "Take and Hold",
     "opponentDisposition": "Disruption",
-    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Take new objectives and push into hostile territory.",
+    "scoring": "End of your turn: 2 VP for each objective you control (except your home objective) that you did not control at the start of your turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 3 VP per objective you control; add 3 VP for each such objective in enemy territory.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Purge and Secure",
     "deployment": "Dawn of War",
     "disposition": "Take and Hold",
     "opponentDisposition": "Reconnaissance",
-    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Defeat enemies near objectives while taking new ground.",
+    "scoring": "End of your turn: 3 VP if an enemy unit that began the turn within range of an objective was destroyed, or your unit within range of an objective destroyed an enemy unit.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP per objective you control except your home objective.\nRounds 2–5, end of your turn: 3 VP if you control a non-home objective you did not control at the start of that turn.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Inescapable Dominion",
     "deployment": "Dawn of War",
     "disposition": "Take and Hold",
     "opponentDisposition": "Priority Assets",
-    "description": "Control and retain relevant battlefield objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Control multiple objectives and finish by taking the enemy home objective.",
+    "scoring": "End of your turn: 4 VP if you control at least three objectives.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 5 VP if you control at least two objectives; another 4 VP if you control more objectives than your opponent.\nEnd of battle: 5 VP if you control the enemy home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Unstoppable Force",
     "deployment": "Dawn of War",
     "disposition": "Purge the Foe",
     "opponentDisposition": "Take and Hold",
-    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Destroy enemies, claim ground, and capture central objectives.",
+    "scoring": "End of your turn: 3 VP if you destroyed one or more enemy units this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP for every objective you control except your home objective.\nRounds 2–5, end of your turn: 3 VP if you control a non-home objective you did not control at the start of that turn.\nEnd of battle: 5 VP if you control at least one central objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Meatgrinder",
     "deployment": "Dawn of War",
     "disposition": "Purge the Foe",
     "opponentDisposition": "Purge the Foe",
-    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Inflict casualties while securing objectives.",
+    "scoring": "End of your turn: 3 VP if you destroyed one or more enemy units this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control at least one objective other than your home objective.\nRounds 2–5, end of your turn: 5 VP if you destroyed more enemy units this turn than you lost friendly units last turn; another 5 VP if you control the enemy home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Punishment",
     "deployment": "Dawn of War",
     "disposition": "Purge the Foe",
     "opponentDisposition": "Disruption",
-    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Mark enemy units as Condemned, then destroy them.",
+    "scoring": "At the start of your turn, identify up to three eligible enemy units as Condemned until your next turn. Prioritize units on objectives or units that destroyed your forces last turn.\nEnd of either player’s turn: 5 VP if a Condemned unit left the battlefield this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective; another 5 VP if you control more objectives than your opponent.\nEnd of battle: 8 VP if you control the enemy home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Consecrate",
     "deployment": "Dawn of War",
     "disposition": "Purge the Foe",
     "opponentDisposition": "Reconnaissance",
-    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Create consecrated objectives by destroying opposing units.",
+    "scoring": "When you destroy an enemy unit, the eligible conquering unit can consecrate a non-home objective in range at the end of your turn; mark that objective.\nEnd of your turn: 3 VP if one or two objectives are consecrated; 6 VP instead if at least three are consecrated.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective; another 4 VP if you control more objectives than your opponent.\nEnd of battle: 5 VP if the enemy home objective is consecrated.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Destroyer's Wrath",
     "deployment": "Dawn of War",
     "disposition": "Purge the Foe",
     "opponentDisposition": "Priority Assets",
-    "description": "Destroy enemy forces and meet the mission-specific elimination requirements. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Destroy enemy units and dominate the objectives.",
+    "scoring": "End of your turn: 3 VP if you destroyed at least one enemy unit this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP for controlling a non-home objective; another 6 VP if you control more objectives than your opponent.\nRounds 2–5, end of your turn: 4 VP if more enemy units were destroyed this turn than your friendly units lost last turn.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Death Trap",
     "deployment": "Dawn of War",
     "disposition": "Disruption",
     "opponentDisposition": "Take and Hold",
-    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Plant traps in terrain areas and on objectives.",
+    "scoring": "Booby Trap action: During your Shooting phase, an eligible unit in an objective or terrain area outside your deployment zone can trap it; mark that area.\nEnd of your turn: 2 VP per terrain area trapped this turn, plus 3 VP per trapped area containing an objective. Score another 3 VP if an enemy unit that began the turn in a trapped area was destroyed.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Delaying Action",
     "deployment": "Dawn of War",
     "disposition": "Disruption",
     "opponentDisposition": "Purge the Foe",
-    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Destroy enemy units while controlling the centre and expansion points.",
+    "scoring": "End of your turn: 2 VP per enemy unit destroyed this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nRounds 2–5, end of your turn: 3 VP if you control at least one central objective and at least one expansion objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Outmanoeuvre",
     "deployment": "Dawn of War",
     "disposition": "Disruption",
     "opponentDisposition": "Disruption",
-    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Push into the enemy backfield and control its objectives.",
+    "scoring": "End of your turn: 10 VP if you control the enemy home objective.\nRound 1, end of your turn: 4 VP per non-home objective you control.\nRounds 2–3, your Command phase: 5 VP per non-home objective you control.\nRounds 4–5, end of your turn: 6 VP per non-home objective you control.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Smoke and Mirrors",
     "deployment": "Dawn of War",
     "disposition": "Disruption",
     "opponentDisposition": "Reconnaissance",
-    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Place decoy markers on objectives and misdirect the opponent.",
+    "scoring": "Decoy action: During your Shooting phase, an eligible unit within range of a non-home objective without a decoy can mark it as a decoy.\nEnd of your turn: 2 VP for each decoy objective, plus another 2 VP for each such objective in enemy territory.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nEnd of battle: 10 VP if four or more objectives are decoys.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Locate and Deny",
     "deployment": "Dawn of War",
     "disposition": "Disruption",
     "opponentDisposition": "Priority Assets",
-    "description": "Interfere with enemy operations and complete the specified disruption objectives. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Search terrain areas and preserve your operation markers.",
+    "scoring": "Setup: Place one of your markers in each of five terrain areas outside your deployment zone.\nEnd of your turn: 4 VP if an enemy that started the turn within range of an objective was destroyed; another 4 VP when only one of your markers remains and you have a unit in its terrain area without enemies there.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nEnd of battle: 5 VP if only one marker remains and you have a unit there with no enemy in that terrain area.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Reconnaissance Sweep",
     "deployment": "Dawn of War",
     "disposition": "Reconnaissance",
     "opponentDisposition": "Take and Hold",
-    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Spread out across battlefield quarters while securing an objective.",
+    "scoring": "End of your turn: 3 VP if you have three eligible units wholly within three different table quarters and outside 6 inches from centre, or 6 VP instead for four units in four different quarters. Score 1 additional VP per enemy unit destroyed this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 3 VP if you control a non-home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Triangulation",
     "deployment": "Dawn of War",
     "disposition": "Reconnaissance",
     "opponentDisposition": "Purge the Foe",
-    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Triangulate non-home objectives using operation markers.",
+    "scoring": "Triangulate action: From round 2, in your Shooting phase, an eligible unit can act at a non-home objective without one of your markers; if you control it at turn end, place your marker. Once triangulated, the objective stays triangulated.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nRounds 2–5, end of your turn: 3 VP for one triangulated objective, 6 VP instead for two, or 10 VP instead for three or more.\nEnd of battle: 10 VP if you control at least four objectives.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Surveil the Foe",
     "deployment": "Dawn of War",
     "disposition": "Reconnaissance",
     "opponentDisposition": "Disruption",
-    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Surveil enemy units and clear enemy operation markers.",
+    "scoring": "Surveil action: During your Shooting phase, an eligible unit can mark one visible enemy unit within 18 inches as surveilled until turn end. Friendly units ending a move in range of an objective with enemy markers remove those markers.\nEnd of your turn: 4 VP if at least one eligible enemy was surveilled this turn and the marker exception does not apply.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective, plus 4 VP if you control more objectives than your opponent.\nRounds 2–5, end of your turn: 5 VP if no enemy operation markers remain.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Gather Intel",
     "deployment": "Dawn of War",
     "disposition": "Reconnaissance",
     "opponentDisposition": "Reconnaissance",
-    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Extract intelligence from controlled objectives and leave markers.",
+    "scoring": "Extract Intelligence action: From round 2, your Shooting phase, an eligible unit at a non-home objective with no friendly operation marker can begin extraction; if it controls the objective at turn end, place your marker.\nRound 1, end of your turn: 6 VP if you control at least one central objective.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nRounds 2–5, end of your turn: 7 VP per friendly unit that extracted intelligence this turn.\nEnd of battle: 5 VP if at least three of your markers remain, plus 5 VP if one is in range of the enemy home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Search and Scour",
     "deployment": "Dawn of War",
     "disposition": "Reconnaissance",
     "opponentDisposition": "Priority Assets",
-    "description": "Establish battlefield presence and complete the specified scouting or surveillance conditions. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Clear terrain and secure central objectives.",
+    "scoring": "End of your turn: 3 VP if you control at least one central objective, plus 2 VP if an enemy unit that began the turn within terrain was destroyed.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP per non-home objective you control.\nEnd of battle: 5 VP if there are no enemy units wholly within your territory.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Secure Asset",
     "deployment": "Dawn of War",
     "disposition": "Priority Assets",
     "opponentDisposition": "Take and Hold",
-    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Carry out operations at objectives and hold the battlefield.",
+    "scoring": "Secure Asset action: During your Shooting phase, once per turn an eligible unit at a non-home objective can secure it if it controls that objective at the completion check.\nEnd of your turn: 4 VP if a friendly unit secured an asset this turn; plus 2 VP if an enemy that started within range of a central objective was destroyed.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective; another 4 VP if you control at least three objectives.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Vital Link",
     "deployment": "Dawn of War",
     "disposition": "Priority Assets",
     "opponentDisposition": "Purge the Foe",
-    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Maintain a communications link by controlling central objectives and placing operation markers.",
+    "scoring": "Maintain Control action — Your Shooting phase, once per turn: select an eligible unit within range of a central objective and place one of your operation markers in range of that objective.\nEnd of your turn: 2 VP if you control at least one central objective, plus 1 VP for each of your operation markers in range of a qualifying controlled central objective.\nRounds 2–5, your Command phase (round 5 uses its end-of-turn scoring window): 4 VP if you control at least one non-home objective, plus 4 VP if at least one of those is a central objective.\nEnd of battle: 10 VP if you control your opponent’s home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Extract Relic",
     "deployment": "Dawn of War",
     "disposition": "Priority Assets",
     "opponentDisposition": "Disruption",
-    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Perform sensor sweeps on central objectives and contest enemy markers.",
+    "scoring": "Sensor Sweep action: During your Shooting phase, once per turn an eligible unit at a central objective can remove an opponent marker, but not their final remaining marker.\nEnd of your turn: 4 VP if you performed a Sensor Sweep; 3 VP if you destroyed an enemy that started in range of an objective; 4 VP if only one opposing marker remains and your unit occupies its area without an enemy.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nEnd of battle: 5 VP if just one opposing marker remains, with your unit at its location and no enemy there.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Vanguard Operation",
     "deployment": "Dawn of War",
     "disposition": "Priority Assets",
     "opponentDisposition": "Reconnaissance",
-    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Conduct a vanguard operation in enemy territory.",
+    "scoring": "Vanguard Operation action: In your Shooting phase, once per turn, an eligible unit in a terrain area within enemy territory can perform an operation; it completes if no enemies remain in that area at turn end.\nEnd of your turn: 4 VP for completing a Vanguard Operation, plus 2 VP if you destroyed an enemy unit this turn.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control a non-home objective.\nEnd of battle: 10 VP if you control the enemy home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   },
   {
     "name": "Sabotage",
     "deployment": "Dawn of War",
     "disposition": "Priority Assets",
     "opponentDisposition": "Priority Assets",
-    "description": "Secure or interact with designated assets and operation markers. The exact objectives are determined by the named Chapter Approved 2026\u201327 primary mission card.",
-    "scoring": "Record the VP awarded by the selected primary mission card. Primary mission scoring is capped at 15 VP per battle round and 45 VP per game. Check the official card for each condition and the timing before awarding points.",
-    "scoringTiming": "As specified by the primary mission card",
-    "referenceUrl": "https://gdmissions.app/11th/primary-missions"
+    "description": "Sabotage objectives and hold them until the action completes.",
+    "scoring": "Sabotage action: In your Shooting phase, eligible units can sabotage different non-home objectives; an action completes if that unit controls its objective.\nEnd of your turn: 3 VP for each friendly unit that completed sabotage this turn; add another 2 VP for each such action at an objective within enemy territory.\nRounds 2–5, your Command phase (round 5 end-of-turn window): 4 VP if you control at least one non-home objective.\n\nPrimary scoring is limited to 15 VP per battle round and 45 VP over the battle.",
+    "scoringTiming": "Use the phase and battle-round timings listed above.",
+    "referenceUrl": "https://github.com/IRONBUILT-LLC/ironbuilt-data/blob/main/datasets/wh40k-11e-missions.json"
   }
 ]

@@ -6,8 +6,11 @@ class DetachmentOption {
 }
 
 class ArmyOptions {
-  static const supportedArmy = 'Space Marines';
-  static const supportedDetachment = 'Gladius Task Force';
+  static const primaryArmy = 'Space Marines';
+  static const primaryDetachment = 'Gladius Task Force';
+  static const supportedArmy = primaryArmy;
+  static const supportedDetachment = primaryDetachment;
+
   static const armies = <String>[
     'Space Marines',
     'Astra Militarum',
@@ -37,15 +40,28 @@ class ArmyOptions {
     DetachmentOption('Ironclad Champions', 1, 'Priority Assets'),
   ];
 
+  static const adeptusMechanicusDetachments = <DetachmentOption>[
+    DetachmentOption('Haloscreed Battle Clade', 3, 'Priority Assets'),
+  ];
+
+  static const Map<String, List<DetachmentOption>> _detachmentMap = {
+    'Space Marines': spaceMarineDetachments,
+    'Adeptus Mechanicus': adeptusMechanicusDetachments,
+  };
+
   static List<DetachmentOption> optionsFor(String army) =>
-      army == supportedArmy ? spaceMarineDetachments : const [];
+      _detachmentMap[army] ?? const [];
 
-  static List<String> detachmentsFor(String army) => army == supportedArmy
-      ? spaceMarineDetachments.map((d) => d.name).toList()
-      : const [''];
+  static List<String> detachmentsFor(String army) {
+    final options = optionsFor(army);
+    // Compatibility with the original blank placeholder for unsupported armies.
+    return options.isEmpty ? const [''] : options.map((d) => d.name).toList();
+  }
 
-  static String initialDetachment(String army) =>
-      army == supportedArmy ? supportedDetachment : '';
+  static String initialDetachment(String army) {
+    final options = optionsFor(army);
+    return options.isEmpty ? '' : options.first.name;
+  }
 
   static int budgetFor(int gameSize) => gameSize <= 1000 ? 2 : 3;
 
@@ -56,34 +72,41 @@ class ArmyOptions {
         .fold(0, (total, option) => total + option.dp);
   }
 
+  static bool _incursionSingleThreeDpException(
+      String army, int gameSize, List<String> chosen) {
+    if (gameSize > 1000 || chosen.length != 1) return false;
+    final options = optionsFor(army);
+    final match = options.where((option) => option.name == chosen.first);
+    return match.isNotEmpty && match.first.dp == 3;
+  }
+
   static bool isValidSelection(String army, int gameSize, List<String> chosen) {
-    if (army != supportedArmy) return chosen.isEmpty;
-    if (chosen.isEmpty || chosen.toSet().length != chosen.length) return false;
     final allowed = detachmentsFor(army);
+    if (allowed.isEmpty) return chosen.isEmpty;
+    if (chosen.isEmpty || chosen.toSet().length != chosen.length) return false;
     if (!chosen.every(allowed.contains)) return false;
-    if (chosen.length == 1 &&
-        chosen.first == supportedDetachment &&
-        gameSize <= 1000) {
-      // Incursion permits a single 3-DP detachment.
-      return true;
-    }
+    if (_incursionSingleThreeDpException(army, gameSize, chosen)) return true;
     return spentFor(army, chosen) <= budgetFor(gameSize);
   }
 
   static List<String> sanitize(
       String army, int gameSize, Iterable<String> proposed) {
-    if (army != supportedArmy) return <String>[];
+    final allowed = detachmentsFor(army);
+    if (allowed.isEmpty) return <String>[];
     final result = <String>[];
     for (final name in proposed) {
-      if (result.contains(name) || !detachmentsFor(army).contains(name)) {
+      if (result.contains(name) || !allowed.contains(name)) {
         continue;
       }
       final candidate = [...result, name];
-      if (isValidSelection(army, gameSize, candidate)) result.add(name);
+      if (isValidSelection(army, gameSize, candidate)) {
+        result.add(name);
+      }
     }
     return result;
   }
 
   static bool hasBundledRules(String army, String detachment) =>
-      army == supportedArmy && detachmentsFor(army).contains(detachment);
+      detachment.isNotEmpty &&
+      optionsFor(army).any((option) => option.name == detachment);
 }

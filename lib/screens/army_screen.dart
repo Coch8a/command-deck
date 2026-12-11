@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/game_provider.dart';
-import '../models/army_options.dart';
 import '../models/game_models.dart';
 import '../widgets/navigation.dart';
 
@@ -13,13 +12,13 @@ class ArmyScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
-    final supported = state.army == ArmyOptions.supportedArmy;
     final catalog = state.catalog;
+    final hasReference = catalog?.hasArmy(state.army) ?? false;
     final rules = <RuleEntry>[
-      if (supported && catalog != null) ...catalog.commonArmyRules,
-      if (supported && catalog != null)
+      if (catalog != null) ...catalog.commonArmyRulesFor(state.army),
+      if (catalog != null)
         for (final name in state.detachments)
-          ...catalog.rulesForDetachment(name),
+          ...catalog.rulesForArmyDetachment(state.army, name),
     ];
     return Scaffold(
       appBar: AppBar(
@@ -39,7 +38,7 @@ class ArmyScreen extends StatelessWidget {
               ? 'No detachment selected'
               : state.detachments.join(' + ')),
           const SizedBox(height: 16),
-          if (rules.isEmpty)
+          if (!hasReference)
             const Text(
                 'No rules reference is available for the selected army and detachment.'),
           for (final rule in rules)

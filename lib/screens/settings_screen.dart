@@ -36,7 +36,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final selectedSize = size ?? state.defaultGameSize;
     final selectedNames = ArmyOptions.sanitize(selectedArmy, selectedSize,
         detachments ?? (army == null ? state.defaultDetachments : <String>[]));
-    if (selectedArmy == ArmyOptions.supportedArmy &&
+    if (ArmyOptions.optionsFor(selectedArmy).isNotEmpty &&
         !ArmyOptions.isValidSelection(
             selectedArmy, selectedSize, selectedNames)) {
       if (mounted) setState(() => saving = false);
@@ -98,7 +98,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           const Text('Display Appearance',
               style: TextStyle(fontWeight: FontWeight.bold)),
           SwitchListTile(
-            title: const Text('P31 phosphor CRT theme'),
+            title: const Text('Phospor CRT'),
             subtitle: const Text('Yellow-green terminal display'),
             value: crt.enabled,
             onChanged: SoundEffects.selection((value) => crt.setEnabled(value)),
@@ -134,13 +134,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onChanged: crt.enabled ? (value) => crt.setStrength(value) : null,
           ),
           const SizedBox(height: 12),
-          SwitchListTile(
-            title: const Text('Dark theme (when CRT disabled)'),
-            value: dark ?? state.darkTheme,
-            onChanged:
-                SoundEffects.selection((value) => setState(() => dark = value)),
-          ),
-          const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             key: ValueKey('defaultArmy-$selectedArmy'),
             initialValue: selectedArmy,
@@ -151,9 +144,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 .toList(),
             onChanged: SoundEffects.selection((value) => setState(() {
                   army = value;
-                  detachments = value == ArmyOptions.supportedArmy
-                      ? [ArmyOptions.supportedDetachment]
-                      : <String>[];
+                  detachments = value == null
+                      ? <String>[]
+                      : [
+                          if (ArmyOptions.initialDetachment(value).isNotEmpty)
+                            ArmyOptions.initialDetachment(value),
+                        ];
                 })),
           ),
           const SizedBox(height: 16),
@@ -166,7 +162,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               setState(() => detachments = value);
             },
           ),
-          if (selectedArmy == ArmyOptions.supportedArmy &&
+          if (ArmyOptions.optionsFor(selectedArmy).isNotEmpty &&
               selectedNames.isEmpty)
             const Text('Choose at least one detachment before saving.'),
           const SizedBox(height: 16),

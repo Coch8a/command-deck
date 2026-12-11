@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/game_provider.dart';
-import '../models/army_options.dart';
 import '../models/game_models.dart';
 import '../widgets/navigation.dart';
 import '../widgets/stratagem_filter.dart';
@@ -23,12 +22,12 @@ class _StratagemScreenState extends State<StratagemScreen> {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<GameProvider>();
-    final supported = state.army == ArmyOptions.supportedArmy;
     final catalog = state.catalog;
+    final hasReference = catalog?.hasArmy(state.army) ?? false;
     final entries = <Stratagem>[
-      if (supported && catalog != null)
+      if (catalog != null)
         for (final name in state.detachments)
-          ...catalog.stratagemsForDetachment(name),
+          ...catalog.stratagemsForArmyDetachment(state.army, name),
     ];
     final filtered =
         filterStratagems(entries, search: search, phase: phase, cp: cp);
@@ -49,7 +48,7 @@ class _StratagemScreenState extends State<StratagemScreen> {
           Text(state.detachments.isEmpty
               ? 'No detachment selected'
               : state.detachments.join(' + ')),
-          if (!supported)
+          if (!hasReference)
             const Text(
                 'No stratagem reference is available for this selection.'),
           const SizedBox(height: 12),

@@ -12,9 +12,9 @@ class GameProvider extends ChangeNotifier {
   String? loadError;
   bool darkTheme = false;
   int defaultGameSize = 2000;
-  String defaultArmy = ArmyOptions.supportedArmy;
-  String defaultDetachment = ArmyOptions.supportedDetachment;
-  List<String> defaultDetachments = [ArmyOptions.supportedDetachment];
+  String defaultArmy = ArmyOptions.primaryArmy;
+  String defaultDetachment = ArmyOptions.primaryDetachment;
+  List<String> defaultDetachments = [ArmyOptions.primaryDetachment];
   bool showInchMeasurements = true;
   String remoteDataUrl = '';
   DateTime? lastDataRefresh;
@@ -30,7 +30,7 @@ class GameProvider extends ChangeNotifier {
   bool hasGame = false;
   String army = 'Space Marines';
   String detachment = 'Gladius Task Force';
-  List<String> detachments = [ArmyOptions.supportedDetachment];
+  List<String> detachments = [ArmyOptions.primaryDetachment];
   String mission = 'Battlefield Dominance';
   String deployment = 'Dawn of War';
   String disposition = 'Take and Hold';
@@ -73,7 +73,7 @@ class GameProvider extends ChangeNotifier {
       final savedArmy = _prefs?.getString('defaultArmy');
       defaultArmy = ArmyOptions.armies.contains(savedArmy)
           ? savedArmy!
-          : ArmyOptions.supportedArmy;
+          : ArmyOptions.primaryArmy;
       final savedDetachment = _prefs?.getString('defaultDetachment');
       defaultDetachment =
           ArmyOptions.detachmentsFor(defaultArmy).contains(savedDetachment)
@@ -85,9 +85,9 @@ class GameProvider extends ChangeNotifier {
         defaultGameSize,
         savedDefaults ?? [defaultDetachment],
       );
-      if (defaultArmy == ArmyOptions.supportedArmy &&
+      if (ArmyOptions.optionsFor(defaultArmy).isNotEmpty &&
           defaultDetachments.isEmpty) {
-        defaultDetachments = [ArmyOptions.supportedDetachment];
+        defaultDetachments = [ArmyOptions.initialDetachment(defaultArmy)];
       }
       defaultDetachment =
           defaultDetachments.isEmpty ? '' : defaultDetachments.first;
@@ -141,8 +141,9 @@ class GameProvider extends ChangeNotifier {
             if (detachment != null) detachment else ...defaultDetachments,
           ];
       defaultDetachments = ArmyOptions.sanitize(army, size, requested);
-      if (army == ArmyOptions.supportedArmy && defaultDetachments.isEmpty) {
-        defaultDetachments = [ArmyOptions.supportedDetachment];
+      if (ArmyOptions.optionsFor(army).isNotEmpty &&
+          defaultDetachments.isEmpty) {
+        defaultDetachments = [ArmyOptions.initialDetachment(army)];
       }
       defaultDetachment =
           defaultDetachments.isEmpty ? '' : defaultDetachments.first;
@@ -199,8 +200,8 @@ class GameProvider extends ChangeNotifier {
             ...defaultDetachments,
         ];
     detachments = ArmyOptions.sanitize(army, selectedSize, requested);
-    if (army == ArmyOptions.supportedArmy && detachments.isEmpty) {
-      detachments = [ArmyOptions.supportedDetachment];
+    if (ArmyOptions.optionsFor(army).isNotEmpty && detachments.isEmpty) {
+      detachments = [ArmyOptions.initialDetachment(army)];
     }
     detachment = detachments.isEmpty ? '' : detachments.first;
     gameSize = selectedSize;
@@ -517,8 +518,8 @@ class GameProvider extends ChangeNotifier {
         (j['detachments'] as List?)?.cast<String>() ?? [detachment];
     final restoredSize = (j['gameSize'] as num?)?.toInt() ?? gameSize;
     detachments = ArmyOptions.sanitize(army, restoredSize, savedNames);
-    if (army == ArmyOptions.supportedArmy && detachments.isEmpty) {
-      detachments = [ArmyOptions.supportedDetachment];
+    if (ArmyOptions.optionsFor(army).isNotEmpty && detachments.isEmpty) {
+      detachments = [ArmyOptions.initialDetachment(army)];
     }
     detachment = detachments.isEmpty ? '' : detachments.first;
     mission = j['mission'] as String? ?? mission;

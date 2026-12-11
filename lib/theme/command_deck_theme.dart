@@ -84,8 +84,14 @@ ThemeData commandDeckTheme(
         ?.copyWith(inherit: false, textBaseline: TextBaseline.alphabetic),
     titleLarge: styled.titleLarge
         ?.copyWith(inherit: false, textBaseline: TextBaseline.alphabetic),
-    titleMedium: styled.titleMedium
-        ?.copyWith(inherit: false, textBaseline: TextBaseline.alphabetic),
+    // material_ui 1.13.0 DropdownButton assumes titleMedium.fontSize
+    // is non-null when it computes the dense button height. Flutter's
+    // stock non-CRT theme can leave this unset, so give it a real size.
+    titleMedium: (styled.titleMedium ?? const TextStyle()).copyWith(
+      inherit: false,
+      fontSize: styled.titleMedium?.fontSize ?? 16.0,
+      textBaseline: TextBaseline.alphabetic,
+    ),
     titleSmall: styled.titleSmall
         ?.copyWith(inherit: false, textBaseline: TextBaseline.alphabetic),
     bodyLarge: styled.bodyLarge

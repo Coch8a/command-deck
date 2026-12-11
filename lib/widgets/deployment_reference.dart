@@ -47,7 +47,6 @@ class _DeploymentReferenceState extends State<DeploymentReference> {
     final provider = context.watch<GameProvider>();
     final showInches = provider.showInchMeasurements;
     final file = fileNames[widget.deployment];
-    final muted = Theme.of(context).colorScheme.onSurface;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       CheckboxListTile(
         contentPadding: EdgeInsets.zero,
@@ -73,15 +72,9 @@ class _DeploymentReferenceState extends State<DeploymentReference> {
         const SizedBox(height: 8),
         const Text('Battlefield: 60" × 44"',
             style: TextStyle(fontWeight: FontWeight.bold)),
-        Text(dimensions[widget.deployment] ??
-            'Refer to the official deployment card.'),
+        if (widget.showKey) Text(dimensions[widget.deployment] ?? ''),
       ],
       const SizedBox(height: 8),
-      Text(
-        'Simplified reference only. Objective and terrain markers are illustrative. '
-        'Use the official deployment card for exact setup positions.',
-        style: TextStyle(fontSize: 12, color: muted),
-      ),
       if (widget.showKey) ...[
         const SizedBox(height: 20),
         const DeploymentCardKey(),
@@ -90,7 +83,8 @@ class _DeploymentReferenceState extends State<DeploymentReference> {
   }
 }
 
-/// Monochrome version of the deployment-card key, with named symbols.
+/// Monochrome version of the deployment-card key, trimmed to only the map
+/// elements currently shown in the in-app diagrams.
 class DeploymentCardKey extends StatelessWidget {
   const DeploymentCardKey({super.key});
 
@@ -154,27 +148,6 @@ class DeploymentCardKey extends StatelessWidget {
           symbol: 'E',
           name: 'Expansion objective',
           description: 'Expansion objective point (diamond in the diagrams).'),
-      const SizedBox(height: 12),
-      const Text('Terrain symbols', style: bold),
-      const SizedBox(height: 6),
-      const _KeyEntry(
-          symbol: 'DT',
-          name: 'Dense terrain',
-          description:
-              'Green on the official key. Letters on a terrain feature identify its matching terrain component.'),
-      const _KeyEntry(
-          symbol: 'LT',
-          name: 'Light terrain',
-          description:
-              'Yellow on the official key. Letters correspond to the marked terrain set component.'),
-      const _KeyEntry(
-          symbol: '≠',
-          name: 'Separate terrain areas',
-          description: 'The shown features count as separate terrain areas.'),
-      const _KeyEntry(
-          symbol: '◎',
-          name: 'Single terrain area',
-          description: 'The shown features are treated as one terrain area.'),
     ]);
   }
 }
