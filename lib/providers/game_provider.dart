@@ -22,9 +22,15 @@ class GameProvider extends ChangeNotifier {
     final data = catalog;
     if (data == null) return 'Data unavailable';
     if (remoteDataUrl.isEmpty) return 'Bundled data (no HTTPS URL configured)';
-    if (data.onlineCount == 3) return 'Online: all 3 files retrieved';
-    if (data.onlineCount == 0) return 'Offline fallback: all 3 bundled files';
-    return 'Mixed: ${data.onlineCount} online, ${data.bundledCount} bundled';
+    if (data.onlineCount == 4) return 'Online: all 4 files retrieved';
+    if (data.onlineCount == 3) {
+      return 'Online: 3 core files; Adeptus Mechanicus unavailable';
+    }
+    if (data.onlineCount == 0) {
+      return 'Offline fallback: 3 bundled files; Adeptus Mechanicus unavailable';
+    }
+    return 'Mixed: ${data.onlineCount} online, ${data.bundledCount} bundled; '
+        'Adeptus Mechanicus: ${data.sources['adeptus_mechanicus.json'] ?? 'unavailable'}';
   }
 
   bool hasGame = false;

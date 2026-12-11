@@ -229,5 +229,6 @@ abstract final class DataCatalogFilenames {
     'missions.json',
     'space_marines.json',
     'secondaries.json',
+    'adeptus_mechanicus.json',
   ];
 }

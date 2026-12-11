@@ -129,6 +129,7 @@ class DataCatalog {
     'missions.json',
     'space_marines.json',
     'secondaries.json',
+    'adeptus_mechanicus.json',
   ];
 
   static Future<DataCatalog> load({
@@ -171,6 +172,32 @@ class DataCatalog {
       final result = parser(jsonDecode(text));
       sources[filename] = 'bundled';
       return result;
+    }
+
+    // Army-specific remote data is optional, never bundled. A failure must not
+    // make Adeptus Mechanicus rules appear available offline.
+    Future<T?> readOnlineOnly<T>(
+      String filename,
+      T Function(dynamic) parser,
+    ) async {
+      if (base == null) {
+        sources[filename] = 'unavailable';
+        return null;
+      }
+      try {
+        final response = await httpClient
+            .get(base.resolve(filename))
+            .timeout(const Duration(seconds: 6));
+        if (response.statusCode == 200) {
+          final parsed = parser(jsonDecode(utf8.decode(response.bodyBytes)));
+          sources[filename] = 'online';
+          return parsed;
+        }
+      } catch (_) {
+        // Missing, malformed, or unreachable online army file.
+      }
+      sources[filename] = 'unavailable';
+      return null;
     }
 
     List<Mission> parseMissions(dynamic json) {
@@ -247,29 +274,35 @@ class DataCatalog {
       );
     }
 
-    Map<String, ArmyReferenceData> parseArmies(dynamic json) {
+    ArmyReferenceData parseSpaceMarines(dynamic json) {
       final root = Map<String, dynamic>.from(json as Map);
-      final records = <String, ArmyReferenceData>{};
-
-      void addRecord(Map<String, dynamic> data) {
-        final parsed = parseArmyRecord(data);
-        records[parsed.army] = parsed;
+      if (root['army'] != 'Space Marines') {
+        throw const FormatException('Expected Space Marines data');
       }
+      // Deliberately ignore legacy additionalArmies fields in old online JSON.
+      return parseArmyRecord(root);
+    }
 
-      addRecord(root);
-      if (root['additionalArmies'] case final List others) {
-        for (final record in others) {
-          addRecord(Map<String, dynamic>.from(record as Map));
-        }
+    ArmyReferenceData parseAdeptusMechanicus(dynamic json) {
+      final root = Map<String, dynamic>.from(json as Map);
+      if (root['army'] != 'Adeptus Mechanicus') {
+        throw const FormatException('Expected Adeptus Mechanicus data');
       }
-      return records;
+      return parseArmyRecord(root);
     }
 
     try {
       final missions = await read('missions.json', parseMissions);
-      final armies = await read('space_marines.json', parseArmies);
+      final primary = await read('space_marines.json', parseSpaceMarines);
       final secondaries = await read('secondaries.json', parseSecondaries);
-      final primary = armies['Space Marines'] ?? armies.values.first;
+      final armies = <String, ArmyReferenceData>{'Space Marines': primary};
+      final mechanicus = await readOnlineOnly(
+        'adeptus_mechanicus.json',
+        parseAdeptusMechanicus,
+      );
+      if (mechanicus != null) {
+        armies[mechanicus.army] = mechanicus;
+      }
       return DataCatalog(
         missions: missions,
         secondaries: secondaries,

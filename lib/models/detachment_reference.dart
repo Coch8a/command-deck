@@ -25,18 +25,6 @@ abstract final class DetachmentReference {
             details: 'This is the Ironclad Champions detachment rule.',
           ),
         ];
-      case 'Haloscreed Battle Clade':
-        return const [
-          RuleEntry(
-            name: 'Noospheric Transference',
-            category: 'Haloscreed Battle Clade',
-            timing: 'Your Command phase',
-            summary:
-                'Select a small number of Adeptus Mechanicus units to receive Halo Override until your next Command phase.',
-            details:
-                'The number of units depends on battle size: 1 at Incursion, 2 at Strike Force, and 3 at Onslaught. Then choose one Override for those Halo Override units: +2 inches Move, +1 Toughness, charge after Advancing, or Stealth.',
-          ),
-        ];
       default:
         return const [];
     }
@@ -114,70 +102,6 @@ abstract final class DetachmentReference {
               target: 'One friendly Dreadnought unit.',
               effect:
                   'The unit gains Mobile for the applicable move or charge.'),
-        ];
-      case 'Haloscreed Battle Clade':
-        return const [
-          Stratagem(
-              name: 'Eradication Protocols',
-              cp: 1,
-              phase: 'Shooting / Fight',
-              summary: 'Improve offensive output against the foe.',
-              when: 'Your Shooting phase or the Fight phase.',
-              target:
-                  'One Adeptus Mechanicus unit that has not been selected to shoot or fight this phase.',
-              effect:
-                  'Re-roll Wound rolls of 1, and Halo Override units also re-roll Hit rolls of 1 until the end of the phase.'),
-          Stratagem(
-              name: 'Targeting Override',
-              cp: 1,
-              phase: 'Shooting / Fight',
-              summary: 'Turn accurate fire into critical strikes.',
-              when: 'Your Shooting phase or the Fight phase.',
-              target:
-                  'One Adeptus Mechanicus unit that has not been selected to shoot or fight this phase.',
-              effect:
-                  'Unmodified Hit rolls of 5+ score Critical Hits until the end of the phase.'),
-          Stratagem(
-              name: 'Neural Overload',
-              cp: 1,
-              phase: 'Movement',
-              summary: 'Apply an Override ability directly to a unit.',
-              when: 'Your Movement phase.',
-              target: 'One Adeptus Mechanicus unit.',
-              effect:
-                  'Choose one Override ability for that unit until your next Command phase. Halo Override units suffer D3 mortal wounds when you do this.'),
-          Stratagem(
-              name: 'Aggressive Impulse',
-              cp: 1,
-              phase: 'Movement',
-              summary:
-                  'A transport surges forward and still enables an assault.',
-              when: 'Your Movement phase.',
-              target:
-                  'One Skorpius Dunerider that has not been selected to move this phase.',
-              effect:
-                  'Units that disembark from it after it makes a Normal move can still declare a charge this turn.'),
-          Stratagem(
-              name: 'Guided Retreat',
-              cp: 1,
-              phase: 'Movement',
-              summary: 'Fall back under guidance without losing momentum.',
-              when: 'Your Movement phase.',
-              target: 'One Adeptus Mechanicus unit.',
-              effect:
-                  'That unit can shoot and charge in a turn in which it Fell Back; Halo Override units can also re-roll Desperate Escape tests.'),
-          Stratagem(
-              name: 'Analytical Divination',
-              cp: 1,
-              phase: 'Movement',
-              summary:
-                  'Reposition nearby infantry in response to an enemy move.',
-              when:
-                  'Your opponent’s Movement phase, just after an enemy unit ends a move nearby.',
-              target:
-                  'One nearby Adeptus Mechanicus Infantry unit, excluding Kataphrons.',
-              effect:
-                  'Make a Normal move of up to D6 inches, or up to 6 inches instead if the unit has Halo Override.'),
         ];
       default:
         return const [];
